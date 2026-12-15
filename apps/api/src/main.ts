@@ -38,7 +38,7 @@ function loadEnvFile() {
 async function bootstrap() {
   loadEnvFile();
 
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { rawBody: true });
   const frontendUrl = process.env.FRONTEND_URL?.replace(/\/+$/, '');
 
   app.enableCors({

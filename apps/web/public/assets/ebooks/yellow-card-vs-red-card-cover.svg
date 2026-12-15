@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" role="img" aria-label="Yellow Card versus Red Card football rules cover">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102a25"/><stop offset=".58" stop-color="#081815"/><stop offset="1" stop-color="#142b25"/></linearGradient>
+    <linearGradient id="yellow" x2="1" y2="1"><stop stop-color="#ffe477"/><stop offset="1" stop-color="#eeb928"/></linearGradient>
+    <linearGradient id="red" x2="1" y2="1"><stop stop-color="#ff7773"/><stop offset="1" stop-color="#d33b45"/></linearGradient>
+    <filter id="shadow"><feGaussianBlur stdDeviation="28"/></filter>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <circle cx="480" cy="480" r="265" fill="#68d98c" opacity=".07" filter="url(#shadow)"/>
+  <path d="M52 55H848M52 1145H848" stroke="#8fe5b5" opacity=".3"/>
+  <text x="64" y="117" fill="#b5ef70" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="7">NINETYPLUS</text>
+  <text x="64" y="165" fill="#bdcfc8" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">THE FOOTBALL KNOWLEDGE SERIES / 03</text>
+  <g transform="translate(65 235)">
+    <rect x="0" y="0" width="770" height="600" rx="25" fill="#0b3227" stroke="#5b9d78" stroke-width="3"/>
+    <path d="M35 35H735V565H35ZM385 35V565M35 300H735" fill="none" stroke="#8dc8a6" opacity=".23" stroke-width="4"/>
+    <circle cx="385" cy="300" r="95" fill="none" stroke="#8dc8a6" opacity=".22" stroke-width="4"/>
+    <g transform="translate(152 95) rotate(-12 160 210)">
+      <rect x="15" y="24" width="265" height="405" rx="18" fill="#061610" opacity=".55" filter="url(#shadow)"/>
+      <rect width="265" height="405" rx="18" fill="url(#yellow)"/>
+      <path d="M27 31H238M27 340H238" stroke="#fff3ba" opacity=".48" stroke-width="4"/>
+      <text x="133" y="276" fill="#765d12" font-family="Arial,sans-serif" font-size="130" font-weight="900" text-anchor="middle">01</text>
+    </g>
+    <g transform="translate(403 95) rotate(11 140 210)">
+      <rect x="15" y="24" width="265" height="405" rx="18" fill="#061610" opacity=".55" filter="url(#shadow)"/>
+      <rect width="265" height="405" rx="18" fill="url(#red)"/>
+      <path d="M27 31H238M27 340H238" stroke="#ffc4b9" opacity=".35" stroke-width="4"/>
+      <text x="133" y="276" fill="#8b1d2a" font-family="Arial,sans-serif" font-size="130" font-weight="900" text-anchor="middle">02</text>
+    </g>
+    <circle cx="382" cy="338" r="52" fill="#0d2b22" stroke="#a8d975" stroke-width="4"/>
+    <text x="382" y="354" fill="#e8f5d8" font-family="Arial,sans-serif" font-size="43" font-weight="900" text-anchor="middle">VS</text>
+  </g>
+  <text x="64" y="925" fill="#f7d864" font-family="Arial,sans-serif" font-size="57" font-weight="900" letter-spacing="-1">YELLOW CARD</text>
+  <text x="66" y="981" fill="#bcd6c4" font-family="Arial,sans-serif" font-size="35" font-weight="700">VS</text>
+  <text x="64" y="1053" fill="#ff7978" font-family="Arial,sans-serif" font-size="71" font-weight="900" letter-spacing="-1">RED CARD</text>
+  <text x="66" y="1110" fill="#b9d8c5" font-family="Arial,sans-serif" font-size="25">Know the decision behind the colour.</text>
+</svg>

@@ -1,0 +1,111 @@
+- generic:
+  - generic [aria-hidden]:
+    - link:
+      - /url: "#main-content"
+      - text: Skip to content
+    - banner:
+      - generic:
+        - link:
+          - /url: /
+        - link:
+          - /url: /search
+        - group
+        - button [expanded] [active]
+    - main:
+      - generic:
+        - navigation:
+          - link:
+            - /url: /
+            - text: Home
+          - generic: Search
+      - generic:
+        - generic:
+          - paragraph: Everything football
+          - heading [level=1]: Find your football
+          - paragraph: Search teams, players, competitions, fixtures and the latest stories.
+        - status: Searching…
+        - generic:
+          - textbox:
+            - /placeholder: Search teams, players, competitions, matches and news
+        - generic:
+          - paragraph: Start with a club, player or competition
+          - paragraph: Try “Real”, “Arsenal” or “Champions League”.
+    - generic:
+      - navigation:
+        - link:
+          - /url: /
+          - text: Home
+        - link:
+          - /url: /matches
+          - text: Matches
+        - link:
+          - /url: /competitions
+          - text: Competitions
+        - link:
+          - /url: /news
+          - text: News
+        - link:
+          - /url: /favourites
+          - text: Saved
+    - contentinfo:
+      - generic:
+        - generic:
+          - link:
+            - /url: /
+            - text: NinetyPlus
+          - paragraph: Four competitions. One matchday home.
+        - navigation:
+          - link:
+            - /url: /live
+            - text: Live matches
+          - link:
+            - /url: /standings
+            - text: Standings
+          - link:
+            - /url: /stadiums
+            - text: Stadiums
+          - link:
+            - /url: /learn
+            - text: Football guides
+          - link:
+            - /url: /my-library
+            - text: My library
+        - generic:
+          - generic: Support NinetyPlus (₹)
+          - generic:
+            - spinbutton: "100"
+            - button: Pay now
+        - generic: Made for your matchday.
+  - button "Open Next.js Dev Tools" [ref=f52e88] [cursor=pointer]
+  - alert
+  - dialog "Settings" [ref=f52e94]:
+    - generic [ref=f52e95]:
+      - paragraph [ref=f52e96]: Manage your favourite teams and match notification preferences.
+      - generic [ref=f52e97]:
+        - heading "Settings" [level=2] [ref=f52e98]
+        - button "Close settings" [ref=f52e99]
+    - generic [ref=f52e103]:
+      - generic [ref=f52e104]:
+        - heading "Favourite Teams" [level=4] [ref=f52e106]
+        - paragraph [ref=f52e110]: No favorites. Empty list = all teams.
+        - generic [ref=f52e111]:
+          - combobox "Add team name" [ref=f52e113]
+          - button [ref=f52e114]
+      - generic [ref=f52e116]:
+        - heading "Notifications" [level=4] [ref=f52e117]
+        - link "Enable browser notifications" [ref=f52e121] [cursor=pointer]:
+          - /url: /settings/notifications
+        - generic [ref=f52e122]:
+          - button [ref=f52e123]:
+            - generic [ref=f52e124]:
+              - paragraph [ref=f52e125]: 30 min kickoff
+              - paragraph [ref=f52e126]: Match reminder before kickoff
+          - button [ref=f52e129]:
+            - generic [ref=f52e130]:
+              - paragraph [ref=f52e131]: 10 min kickoff
+              - paragraph [ref=f52e132]: Match reminder before kickoff
+          - button [ref=f52e135]:
+            - generic [ref=f52e136]:
+              - paragraph [ref=f52e137]: Final score
+              - paragraph [ref=f52e138]: Full-time results
+      - button "Replay website tour" [ref=f52e142]

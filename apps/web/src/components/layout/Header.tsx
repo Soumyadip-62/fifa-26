@@ -5,12 +5,14 @@ import Image from "next/image";
 import { useRef } from "react";
 import {
   Bell,
+  BookOpen,
   CalendarDays,
   ChartNoAxesColumnIncreasing,
   ChevronDown,
   Heart,
   Home,
   ListOrdered,
+  LibraryBig,
   MapPin,
   Menu,
   Newspaper,
@@ -36,6 +38,8 @@ const links = [
     icon: ChartNoAxesColumnIncreasing,
   },
   { href: "/news", label: "News", icon: Newspaper },
+  { href: "/learn", label: "Football guides", icon: BookOpen },
+  { href: "/my-library", label: "My library", icon: LibraryBig },
 ];
 const extraLinks = [
   { href: "/live", label: "Live football", icon: Radio },
