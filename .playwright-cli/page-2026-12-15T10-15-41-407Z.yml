@@ -1,0 +1,213 @@
+- generic [ref=f72e1]:
+  - generic [ref=f72e2]:
+    - link "Skip to content" [ref=f72e326] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f72e4]:
+      - generic [ref=f72e5]:
+        - link "NinetyPlus home" [ref=f72e327] [cursor=pointer]:
+          - /url: /
+        - link "Search football" [ref=f72e328] [cursor=pointer]:
+          - /url: /search
+        - group [ref=f72e12]:
+          - generic "Browse football pages" [ref=f72e329] [cursor=pointer]
+        - button "Open profile settings" [ref=f72e330] [cursor=pointer]
+    - main [ref=f72e20]:
+      - navigation "Breadcrumb" [ref=f72e331]:
+        - link "Home" [ref=f72e332] [cursor=pointer]:
+          - /url: /
+        - link "Football Guides" [ref=f72e333] [cursor=pointer]:
+          - /url: /learn
+        - generic [ref=f72e29]: Formation Decoder
+      - main [ref=f72e30]:
+        - region "Formation Decoder" [ref=f72e31]:
+          - generic [ref=f72e32]:
+            - generic [ref=f72e33]:
+              - img "Formation Decoder ebook cover" [ref=f72e36]
+              - generic [ref=f72e37]:
+                - generic [ref=f72e38]: Digital guide
+                - generic [ref=f72e40]: PDF edition
+            - generic [ref=f72e41]:
+              - paragraph [ref=f72e42]: NinetyPlus knowledge series
+              - heading "Formation Decoder" [level=1] [ref=f72e43]
+              - paragraph [ref=f72e44]: See the shape behind every move.
+              - paragraph [ref=f72e45]: Understand how football formations shape a match.
+              - paragraph [ref=f72e46]: Understand how players are positioned, why each shape works, and how a team shifts between attack and defence.
+              - generic [ref=f72e47]:
+                - generic [ref=f72e48]: 9 pages
+                - generic [ref=f72e52]: 5–10 minute read
+                - generic [ref=f72e56]: Instant PDF
+              - generic [ref=f72e60]:
+                - generic [ref=f72e61]:
+                  - generic [ref=f72e62]: One-time purchase
+                  - strong [ref=f72e63]: ₹49
+                - link "Get this guide" [ref=f72e64] [cursor=pointer]:
+                  - /url: "#purchase"
+        - region "What you’ll learn" [ref=f72e67]:
+          - generic [ref=f72e68]:
+            - paragraph [ref=f72e69]: Your next match, clearer
+            - heading "What you’ll learn" [level=2] [ref=f72e70]
+            - paragraph [ref=f72e71]: Practical ideas you can spot and use while watching football.
+          - generic [ref=f72e72]:
+            - generic [ref=f72e73]: Read a 4-3-3 shape
+            - generic [ref=f72e78]: Understand 4-2-3-1
+            - generic [ref=f72e83]: Recognise 4-4-2 and 3-5-2
+            - generic [ref=f72e88]: Spot attacking and defensive shapes
+            - generic [ref=f72e93]: See why formations change mid-match
+            - generic [ref=f72e98]: Follow a match with more tactical confidence
+        - region "What’s Inside" [ref=f72e103]:
+          - generic [ref=f72e104]:
+            - paragraph [ref=f72e105]: The playbook
+            - heading "What’s Inside" [level=2] [ref=f72e106]
+            - paragraph [ref=f72e107]: A focused path from first idea to practical football understanding.
+          - list [ref=f72e108]:
+            - listitem [ref=f72e109]:
+              - generic [ref=f72e110]: "01"
+              - generic [ref=f72e111]: How to read formations
+            - listitem [ref=f72e112]:
+              - generic [ref=f72e113]: "02"
+              - generic [ref=f72e114]: 4-3-3
+            - listitem [ref=f72e115]:
+              - generic [ref=f72e116]: "03"
+              - generic [ref=f72e117]: 4-2-3-1
+            - listitem [ref=f72e118]:
+              - generic [ref=f72e119]: "04"
+              - generic [ref=f72e120]: 4-4-2
+            - listitem [ref=f72e121]:
+              - generic [ref=f72e122]: "05"
+              - generic [ref=f72e123]: 3-5-2
+            - listitem [ref=f72e124]:
+              - generic [ref=f72e125]: "06"
+              - generic [ref=f72e126]: Changing formations during matches
+            - listitem [ref=f72e127]:
+              - generic [ref=f72e128]: "07"
+              - generic [ref=f72e129]: Comparison cheat sheet
+            - listitem [ref=f72e130]:
+              - generic [ref=f72e131]: "08"
+              - generic [ref=f72e132]: Football IQ quiz
+        - region "Take a Sneak Peek" [ref=f72e133]:
+          - generic [ref=f72e134]:
+            - generic [ref=f72e135]:
+              - paragraph [ref=f72e136]: A look inside
+              - heading "Take a Sneak Peek" [level=2] [ref=f72e137]
+            - paragraph [ref=f72e138]: Selected pages from the actual PDF
+          - generic "Formation Decoder sample pages" [ref=f72e139]:
+            - 'button "Enlarge page 2: First, read the numbers" [ref=f72e140] [cursor=pointer]':
+              - img "Page 2 preview from Formation Decoder" [ref=f72e142]
+              - generic [ref=f72e144]:
+                - generic [ref=f72e145]: Page 2
+                - text: · First, read the numbers
+            - 'button "Enlarge page 4: Inside the 4-2-3-1" [ref=f72e151] [cursor=pointer]':
+              - img "Page 4 preview from Formation Decoder" [ref=f72e153]
+              - generic [ref=f72e155]:
+                - generic [ref=f72e156]: Page 4
+                - text: · Inside the 4-2-3-1
+        - region "Formation Decoder" [ref=f72e162]:
+          - generic [ref=f72e163]:
+            - generic [ref=f72e164]:
+              - paragraph [ref=f72e165]: Ready when you are
+              - heading "Formation Decoder" [level=2] [ref=f72e166]
+              - paragraph [ref=f72e167]: One payment. Instant access to a practical football guide.
+              - generic [ref=f72e168]:
+                - generic [ref=f72e169]: One-time purchase
+                - generic [ref=f72e173]: PDF download
+                - generic [ref=f72e177]: 9 pages
+                - generic [ref=f72e178]: 5–10 minute read
+            - generic [ref=f72e179]:
+              - generic [ref=f72e180]:
+                - generic [ref=f72e181]: Total today
+                - strong [ref=f72e182]: ₹49
+              - generic [ref=f72e183]:
+                - generic [ref=f72e184]: Email for this purchase
+                - textbox "Email for this purchase" [ref=f72e185]:
+                  - /placeholder: you@example.com
+                - button "Buy now — ₹49" [active] [ref=f72e186] [cursor=pointer]
+                - status [ref=f72e349]: Enter your email address.
+              - paragraph [ref=f72e187]: Secure Test Mode checkout · instant access after verification
+        - region "Related guides" [ref=f72e188]:
+          - generic [ref=f72e189]:
+            - generic [ref=f72e190]:
+              - paragraph [ref=f72e191]: Keep learning
+              - heading "Related guides" [level=2] [ref=f72e192]
+            - link "View all guides" [ref=f72e193] [cursor=pointer]:
+              - /url: /learn
+          - generic [ref=f72e196]:
+            - generic [ref=f72e197]:
+              - link "View Offside, Finally Explained" [ref=f72e198] [cursor=pointer]:
+                - /url: /learn/offside-finally-explained
+                - img "Offside, Finally Explained ebook cover" [ref=f72e200]
+              - generic [ref=f72e201]:
+                - paragraph [ref=f72e202]: Digital football guide
+                - heading "Offside, Finally Explained" [level=3] [ref=f72e203]
+                - paragraph [ref=f72e204]: A clear, visual guide to the offside rule.
+                - generic [ref=f72e205]:
+                  - generic [ref=f72e206]: 4 pages
+                  - generic [ref=f72e210]: About 3 minutes
+                - generic [ref=f72e214]:
+                  - strong [ref=f72e215]: ₹29
+                  - link "View guide" [ref=f72e216] [cursor=pointer]:
+                    - /url: /learn/offside-finally-explained
+            - generic [ref=f72e220]:
+              - link "View You're the Manager!" [ref=f72e221] [cursor=pointer]:
+                - /url: /learn/youre-the-manager
+                - img "You're the Manager! ebook cover" [ref=f72e223]
+              - generic [ref=f72e224]:
+                - paragraph [ref=f72e225]: Digital football guide
+                - heading "You're the Manager!" [level=3] [ref=f72e226]
+                - paragraph [ref=f72e227]: Take on football decisions and challenges.
+                - generic [ref=f72e228]:
+                  - generic [ref=f72e229]: 9 pages
+                  - generic [ref=f72e233]: 5–10 minute read
+                - generic [ref=f72e237]:
+                  - strong [ref=f72e238]: ₹29
+                  - link "View guide" [ref=f72e239] [cursor=pointer]:
+                    - /url: /learn/youre-the-manager
+            - generic [ref=f72e243]:
+              - link "View Yellow Card vs Red Card" [ref=f72e244] [cursor=pointer]:
+                - /url: /learn/yellow-card-vs-red-card
+                - img "Yellow Card vs Red Card ebook cover" [ref=f72e246]
+              - generic [ref=f72e247]:
+                - paragraph [ref=f72e248]: Digital football guide
+                - heading "Yellow Card vs Red Card" [level=3] [ref=f72e249]
+                - paragraph [ref=f72e250]: Learn when fouls lead to cautions and sendings off.
+                - generic [ref=f72e251]:
+                  - generic [ref=f72e252]: 4 pages
+                  - generic [ref=f72e256]: About 3 minutes
+                - generic [ref=f72e260]:
+                  - strong [ref=f72e261]: ₹19
+                  - link "View guide" [ref=f72e262] [cursor=pointer]:
+                    - /url: /learn/yellow-card-vs-red-card
+    - navigation "Mobile navigation" [ref=f72e334]:
+      - link "Home" [ref=f72e335] [cursor=pointer]:
+        - /url: /
+      - link "Matches" [ref=f72e336] [cursor=pointer]:
+        - /url: /matches
+      - link "Competitions" [ref=f72e337] [cursor=pointer]:
+        - /url: /competitions
+      - link "News" [ref=f72e338] [cursor=pointer]:
+        - /url: /news
+      - link "Saved" [ref=f72e339] [cursor=pointer]:
+        - /url: /favourites
+    - contentinfo [ref=f72e289]:
+      - generic [ref=f72e290]:
+        - generic [ref=f72e291]:
+          - link "NinetyPlus" [ref=f72e340] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=f72e293]: Four competitions. One matchday home.
+        - navigation "Footer navigation" [ref=f72e341]:
+          - link "Live matches" [ref=f72e342] [cursor=pointer]:
+            - /url: /live
+          - link "Standings" [ref=f72e343] [cursor=pointer]:
+            - /url: /standings
+          - link "Stadiums" [ref=f72e344] [cursor=pointer]:
+            - /url: /stadiums
+          - link "Football guides" [ref=f72e345] [cursor=pointer]:
+            - /url: /learn
+          - link "My library" [ref=f72e346] [cursor=pointer]:
+            - /url: /my-library
+        - generic [ref=f72e300]:
+          - generic [ref=f72e301]: Support NinetyPlus (₹)
+          - generic [ref=f72e302]:
+            - spinbutton "Support NinetyPlus (₹)" [ref=f72e347]: "100"
+            - button "Pay now" [ref=f72e348] [cursor=pointer]
+        - generic [ref=f72e305]: Made for your matchday.
+  - alert [ref=f72e306]

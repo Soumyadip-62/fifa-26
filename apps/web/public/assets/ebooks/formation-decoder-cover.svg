@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" role="img" aria-label="Formation Decoder football tactics cover">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0e2924"/><stop offset=".58" stop-color="#081816"/><stop offset="1" stop-color="#101f1d"/></linearGradient>
+    <linearGradient id="shine" x2="1" y2="1"><stop stop-color="#d0ff58"/><stop offset="1" stop-color="#55e5a9"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="22"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#b9ef62" stroke-width="2"/></marker>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <circle cx="756" cy="287" r="194" fill="#31b873" opacity=".13" filter="url(#glow)"/>
+  <path d="M0 880C260 800 580 810 900 662V1200H0Z" fill="#132c26" opacity=".65"/>
+  <path d="M52 55H848M52 1145H848" stroke="#8fe5b5" opacity=".3"/>
+  <text x="64" y="117" fill="#b5ef70" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="7">NINETYPLUS</text>
+  <text x="64" y="165" fill="#bdcfc8" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">THE FOOTBALL KNOWLEDGE SERIES / 01</text>
+  <g transform="translate(146 235) rotate(-5 306 310)">
+    <rect x="0" y="0" width="608" height="615" rx="28" fill="#0d3a2b" stroke="#76cfa0" stroke-width="3"/>
+    <rect x="30" y="30" width="548" height="555" rx="5" fill="none" stroke="#8bd6a9" opacity=".55" stroke-width="3"/>
+    <path d="M30 307H578M303 30V585" stroke="#8bd6a9" opacity=".55" stroke-width="3"/>
+    <circle cx="303" cy="307" r="63" fill="none" stroke="#8bd6a9" opacity=".55" stroke-width="3"/>
+    <path d="M180 30V105H426V30M180 585V510H426V585" fill="none" stroke="#8bd6a9" opacity=".55" stroke-width="3"/>
+    <path d="M242 30V62H364V30M242 585V552H364V585" fill="none" stroke="#8bd6a9" opacity=".55" stroke-width="3"/>
+    <path d="M130 454Q270 335 441 235M196 275Q300 195 444 155" fill="none" stroke="#b6ee5c" stroke-width="4" stroke-dasharray="12 13" marker-end="url(#arrow)" opacity=".7"/>
+    <g fill="#d3fa64" stroke="#173b2b" stroke-width="6">
+      <circle cx="303" cy="516" r="21"/><circle cx="116" cy="444" r="21"/><circle cx="242" cy="435" r="21"/><circle cx="365" cy="435" r="21"/><circle cx="490" cy="444" r="21"/>
+      <circle cx="165" cy="327" r="21"/><circle cx="303" cy="337" r="21"/><circle cx="441" cy="327" r="21"/>
+      <circle cx="134" cy="183" r="23"/><circle cx="303" cy="145" r="23"/><circle cx="472" cy="183" r="23"/>
+    </g>
+    <g fill="#072719" font-family="Arial,sans-serif" font-size="15" font-weight="800" text-anchor="middle"><text x="303" y="521">GK</text><text x="116" y="449">LB</text><text x="242" y="440">CB</text><text x="365" y="440">CB</text><text x="490" y="449">RB</text><text x="165" y="332">CM</text><text x="303" y="342">DM</text><text x="441" y="332">CM</text><text x="134" y="188">LW</text><text x="303" y="150">ST</text><text x="472" y="188">RW</text></g>
+  </g>
+  <rect x="64" y="882" width="238" height="42" rx="21" fill="#d0f36d"/>
+  <text x="86" y="910" fill="#102319" font-family="Arial,sans-serif" font-size="19" font-weight="800" letter-spacing="3">TACTICS / 4–3–3</text>
+  <text x="64" y="1003" fill="#f4fff5" font-family="Arial,sans-serif" font-size="68" font-weight="900" letter-spacing="-2">FORMATION</text>
+  <text x="64" y="1071" fill="#f4fff5" font-family="Arial,sans-serif" font-size="68" font-weight="900" letter-spacing="-2">DECODER</text>
+  <text x="66" y="1114" fill="#b9d8c5" font-family="Arial,sans-serif" font-size="25" letter-spacing="1">Understand 4 Football Formations</text>
+</svg>

@@ -1,0 +1,340 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - link "Skip to content" [ref=e524] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - link "NinetyPlus home" [ref=e525] [cursor=pointer]:
+          - /url: /
+        - navigation "Primary navigation" [ref=e526]:
+          - link "Home" [ref=e527] [cursor=pointer]:
+            - /url: /
+          - group [ref=e10]:
+            - generic "Competitions" [ref=e528] [cursor=pointer]
+          - link "Matches" [ref=e529] [cursor=pointer]:
+            - /url: /matches
+          - link "Teams" [ref=e530] [cursor=pointer]:
+            - /url: /teams
+          - link "Players" [ref=e531] [cursor=pointer]:
+            - /url: /players
+          - link "Statistics" [ref=e532] [cursor=pointer]:
+            - /url: /statistics
+          - link "News" [ref=e533] [cursor=pointer]:
+            - /url: /news
+          - link "Football guides" [ref=e534] [cursor=pointer]:
+            - /url: /learn
+          - link "My library" [ref=e535] [cursor=pointer]:
+            - /url: /my-library
+        - link "Search football" [ref=e536] [cursor=pointer]:
+          - /url: /search
+        - link "Notification settings" [ref=e537] [cursor=pointer]:
+          - /url: /settings/notifications
+        - button "Open profile settings" [active] [ref=e538] [cursor=pointer]
+    - main [ref=e34]:
+      - generic [ref=e35]:
+        - region "Scores, Fixtures, Stats & More." [ref=e539]:
+          - generic [ref=e37]:
+            - img "Premier League football" [ref=e540]
+            - generic [ref=e40]:
+              - paragraph [ref=e41]: Live football, always with you
+              - heading "Scores, Fixtures, Stats & More." [level=1] [ref=e541]: Scores, Fixtures,Stats & More.
+              - paragraph [ref=e44]: Follow your favourite clubs across Europe's top competitions. Your whole football world, in one place.
+              - generic [ref=e45]:
+                - link "Live Matches" [ref=e542] [cursor=pointer]:
+                  - /url: /live
+                - link "Match Calendar" [ref=e543] [cursor=pointer]:
+                  - /url: /matches
+            - generic [ref=e55]: THE BEAUTIFUL GAME. EVERY DAY.
+          - generic "Football coverage" [ref=e544]:
+            - generic [ref=e57]:
+              - strong [ref=e60]: "0"
+              - generic [ref=e61]: Live matches
+            - generic [ref=e62]:
+              - strong [ref=e69]: "4"
+              - generic [ref=e70]: Competitions
+            - generic [ref=e71]:
+              - strong [ref=e74]: "80"
+              - generic [ref=e75]: Teams
+            - generic [ref=e76]:
+              - strong [ref=e82]: 2,255
+              - generic [ref=e83]: Players
+        - generic [ref=e84]:
+          - region "Live now" [ref=e545]:
+            - generic [ref=e86]:
+              - heading "Live now" [level=2] [ref=e546]
+              - 'link "View all: Live now" [ref=e547] [cursor=pointer]':
+                - /url: /live
+                - text: View all
+            - paragraph [ref=e100]:
+              - strong [ref=e101]: No matches live right now.
+              - text: Next kick-off is coming up.
+            - article [ref=e102]:
+              - link "FC Bayern München versus SV Werder Bremen, Scheduled, 19 Dec, 01:00 am IST" [ref=e548] [cursor=pointer]:
+                - /url: /matches/565894
+                - generic [ref=e104]:
+                  - generic [ref=e105]: Bundesliga
+                  - generic [ref=e112]: Scheduled
+                - generic [ref=e113]:
+                  - generic [ref=e114]:
+                    - img "FC Bayern München logo" [ref=e549]
+                    - generic "FC Bayern München" [ref=e550]: Bayern
+                  - strong [ref=e119]: vs
+                  - generic [ref=e120]:
+                    - img "SV Werder Bremen logo" [ref=e551]
+                    - generic "SV Werder Bremen" [ref=e552]: Bremen
+                - time [ref=e130]: 19 Dec, 01:00 am IST
+              - button "Save favourite" [ref=e553] [cursor=pointer]
+          - region "Your favourites" [ref=e554]:
+            - generic [ref=e139]:
+              - heading "Your favourites" [level=2] [ref=e555]
+              - 'link "Manage: Your favourites" [ref=e556] [cursor=pointer]':
+                - /url: /favourites
+                - text: Manage
+            - paragraph [ref=e147]: Your clubs. Your matchday. Follow a team to get started.
+            - generic [ref=e148]:
+              - generic [ref=e149]:
+                - link "Crystal Palace FC logo Crystal Palace" [ref=e557] [cursor=pointer]:
+                  - /url: /teams/fbda40d4-3701-5d4f-8bdd-90e745a3d42d
+                  - img "Crystal Palace FC logo" [ref=e558]
+                  - generic "Crystal Palace FC" [ref=e559]: Crystal Palace
+                - button "Follow Crystal Palace FC" [ref=e560] [cursor=pointer]
+              - generic [ref=e158]:
+                - link "Brighton & Hove Albion FC logo Brighton Hove" [ref=e561] [cursor=pointer]:
+                  - /url: /teams/fe540bf8-f12e-5378-89e1-c529cc76ef3e
+                  - img "Brighton & Hove Albion FC logo" [ref=e562]
+                  - generic "Brighton & Hove Albion FC" [ref=e563]: Brighton Hove
+                - button "Follow Brighton & Hove Albion FC" [ref=e564] [cursor=pointer]
+              - generic [ref=e167]:
+                - link "Brentford FC logo Brentford" [ref=e565] [cursor=pointer]:
+                  - /url: /teams/a5cc801e-902b-5cea-8f7e-468e905a9f36
+                  - img "Brentford FC logo" [ref=e566]
+                  - generic "Brentford FC" [ref=e567]: Brentford
+                - button "Follow Brentford FC" [ref=e568] [cursor=pointer]
+            - link "Explore all teams & favourites" [ref=e569] [cursor=pointer]:
+              - /url: /favourites
+              - text: Explore all teams & favourites
+              - generic [aria-hidden] [ref=e177]: →
+          - region "Competitions" [ref=e570]:
+            - generic [ref=e179]:
+              - heading "Competitions" [level=2] [ref=e571]
+              - 'link "View all: Competitions" [ref=e572] [cursor=pointer]':
+                - /url: /competitions
+                - text: View all
+            - generic "Browse competitions" [ref=e573]:
+              - link "Premier League logo Premier League England" [ref=e574] [cursor=pointer]:
+                - /url: /competitions/premier-league
+                - img "Premier League logo" [ref=e575]
+                - strong [ref=e197]: Premier League
+                - generic [ref=e198]: England
+              - link "La Liga logo La Liga Spain" [ref=e576] [cursor=pointer]:
+                - /url: /competitions/la-liga
+                - img "La Liga logo" [ref=e577]
+                - strong [ref=e206]: La Liga
+                - generic [ref=e207]: Spain
+              - link "UEFA Champions League logo Champions League Europe" [ref=e578] [cursor=pointer]:
+                - /url: /competitions/ucl
+                - img "UEFA Champions League logo" [ref=e579]
+                - strong [ref=e215]: Champions League
+                - generic [ref=e216]: Europe
+              - link "Bundesliga logo Bundesliga Germany" [ref=e580] [cursor=pointer]:
+                - /url: /competitions/bundesliga
+                - img "Bundesliga logo" [ref=e581]
+                - strong [ref=e224]: Bundesliga
+                - generic [ref=e225]: Germany
+          - generic [ref=e228]:
+            - region "Upcoming matches" [ref=e582]:
+              - generic [ref=e230]:
+                - heading "Upcoming matches" [level=2] [ref=e583]
+                - 'link "View all: Upcoming matches" [ref=e584] [cursor=pointer]':
+                  - /url: /matches
+                  - text: View all
+              - generic [ref=e238]:
+                - article [ref=e239]:
+                  - link "FC Bayern München versus SV Werder Bremen, Scheduled, 19 Dec, 01:00 am IST" [ref=e585] [cursor=pointer]:
+                    - /url: /matches/565894
+                    - generic [ref=e241]: Bundesliga
+                    - generic [ref=e249]:
+                      - generic [ref=e250]:
+                        - img "FC Bayern München logo" [ref=e586]
+                        - generic "FC Bayern München" [ref=e587]: Bayern
+                      - strong [ref=e255]: vs
+                      - generic [ref=e256]:
+                        - img "SV Werder Bremen logo" [ref=e588]
+                        - generic "SV Werder Bremen" [ref=e589]: Bremen
+                    - time [ref=e266]: 19 Dec, 01:00 am IST
+                  - button "Save favourite" [ref=e590] [cursor=pointer]
+                - article [ref=e271]:
+                  - link "Brentford FC versus Newcastle United FC, Scheduled, 19 Dec, 06:00 pm IST" [ref=e591] [cursor=pointer]:
+                    - /url: /matches/560695
+                    - generic [ref=e273]: Premier League
+                    - generic [ref=e281]:
+                      - generic [ref=e282]:
+                        - img "Brentford FC logo" [ref=e592]
+                        - generic "Brentford FC" [ref=e593]: Brentford
+                      - strong [ref=e287]: vs
+                      - generic [ref=e288]:
+                        - img "Newcastle United FC logo" [ref=e594]
+                        - generic "Newcastle United FC" [ref=e595]: Newcastle
+                    - time [ref=e298]: 19 Dec, 06:00 pm IST
+                  - button "Save favourite" [ref=e596] [cursor=pointer]
+            - region "Recent results" [ref=e597]:
+              - generic [ref=e304]:
+                - heading "Recent results" [level=2] [ref=e598]
+                - 'link "View all: Recent results" [ref=e599] [cursor=pointer]':
+                  - /url: /matches?status=finished
+                  - text: View all
+              - generic [ref=e311]:
+                - article [ref=e312]:
+                  - link "Real Madrid CF versus CA Osasuna, Full time, 14 Dec, 01:30 am IST" [ref=e600] [cursor=pointer]:
+                    - /url: /matches/564780
+                    - generic [ref=e314]:
+                      - generic [ref=e315]: La Liga
+                      - generic [ref=e322]: Full time
+                    - generic [ref=e323]:
+                      - generic [ref=e324]:
+                        - img "Real Madrid CF logo" [ref=e601]
+                        - generic "Real Madrid CF" [ref=e602]: Real Madrid
+                      - strong [ref=e329]: 5 – 0
+                      - generic [ref=e330]:
+                        - img "CA Osasuna logo" [ref=e603]
+                        - generic "CA Osasuna" [ref=e604]: Osasuna
+                    - time [ref=e340]: 14 Dec, 01:30 am IST
+                  - button "Save favourite" [ref=e605] [cursor=pointer]
+                - article [ref=e345]:
+                  - link "Crystal Palace FC versus Manchester United FC, Full time, 14 Dec, 12:30 am IST" [ref=e606] [cursor=pointer]:
+                    - /url: /matches/560683
+                    - generic [ref=e347]:
+                      - generic [ref=e348]: Premier League
+                      - generic [ref=e355]: Full time
+                    - generic [ref=e356]:
+                      - generic [ref=e357]:
+                        - img "Crystal Palace FC logo" [ref=e607]
+                        - generic "Crystal Palace FC" [ref=e608]: Crystal Palace
+                      - strong [ref=e362]: 2 – 1
+                      - generic [ref=e363]:
+                        - img "Manchester United FC logo" [ref=e609]
+                        - generic "Manchester United FC" [ref=e610]: Man United
+                    - time [ref=e373]: 14 Dec, 12:30 am IST
+                  - button "Save favourite" [ref=e611] [cursor=pointer]
+          - complementary "Football rankings and news" [ref=e612]:
+            - region "Top scorers" [ref=e613]:
+              - generic [ref=e380]:
+                - heading "Top scorers" [level=2] [ref=e614]
+                - 'link "View all: Top scorers" [ref=e615] [cursor=pointer]':
+                  - /url: /statistics
+                  - text: View all
+              - paragraph [ref=e389]:
+                - text: Premier League
+                - generic [ref=e391]: GOALS
+              - list [ref=e392]:
+                - listitem [ref=e393]:
+                  - link "1 Erling Haaland, photo unavailable Erling Haaland Manchester City FC 13" [ref=e616] [cursor=pointer]:
+                    - /url: /players/de9b7ef8-79bb-58ac-8762-445e268f6e31
+                    - generic [ref=e395]: "1"
+                    - generic "Erling Haaland, photo unavailable" [ref=e617]: EH
+                    - generic [ref=e398]:
+                      - strong [ref=e399]: Erling Haaland
+                      - generic [ref=e400]: Manchester City FC
+                    - strong [ref=e401]: "13"
+                - listitem [ref=e402]:
+                  - link "2 Nicolas Jackson, photo unavailable Nicolas Jackson Aston Villa FC 9" [ref=e618] [cursor=pointer]:
+                    - /url: /players/9ff169af-0333-58d0-8222-1979b9b8e718
+                    - generic [ref=e404]: "2"
+                    - generic "Nicolas Jackson, photo unavailable" [ref=e619]: NJ
+                    - generic [ref=e407]:
+                      - strong [ref=e408]: Nicolas Jackson
+                      - generic [ref=e409]: Aston Villa FC
+                    - strong [ref=e410]: "9"
+                - listitem [ref=e411]:
+                  - link "3 Thierno Barry, photo unavailable Thierno Barry Everton FC 7" [ref=e620] [cursor=pointer]:
+                    - /url: /players/609493d4-2455-5e1f-81cc-9cafe98c735b
+                    - generic [ref=e413]: "3"
+                    - generic "Thierno Barry, photo unavailable" [ref=e621]: TB
+                    - generic [ref=e416]:
+                      - strong [ref=e417]: Thierno Barry
+                      - generic [ref=e418]: Everton FC
+                    - strong [ref=e419]: "7"
+                - listitem [ref=e420]:
+                  - link "4 Alexander Isak, photo unavailable Alexander Isak Liverpool FC 7" [ref=e622] [cursor=pointer]:
+                    - /url: /players/347bc9d1-c031-5a09-8eca-11a3a07de6d8
+                    - generic [ref=e422]: "4"
+                    - generic "Alexander Isak, photo unavailable" [ref=e623]: AI
+                    - generic [ref=e425]:
+                      - strong [ref=e426]: Alexander Isak
+                      - generic [ref=e427]: Liverpool FC
+                    - strong [ref=e428]: "7"
+                - listitem [ref=e429]:
+                  - link "5 Dominic Calvert-Lewin, photo unavailable Dominic Calvert-Lewin Leeds United FC 7" [ref=e624] [cursor=pointer]:
+                    - /url: /players/811c2cb2-ffb2-50b3-8cdf-f6f3ac3edb63
+                    - generic [ref=e431]: "5"
+                    - generic "Dominic Calvert-Lewin, photo unavailable" [ref=e625]: DC
+                    - generic [ref=e434]:
+                      - strong [ref=e435]: Dominic Calvert-Lewin
+                      - generic [ref=e436]: Leeds United FC
+                    - strong [ref=e437]: "7"
+              - link "Explore player statistics" [ref=e626] [cursor=pointer]:
+                - /url: /statistics
+                - text: Explore player statistics
+                - generic [aria-hidden] [ref=e439]: →
+            - region "Latest news" [ref=e627]:
+              - generic [ref=e441]:
+                - heading "Latest news" [level=2] [ref=e628]
+                - 'link "View all: Latest news" [ref=e629] [cursor=pointer]':
+                  - /url: /news
+                  - text: View all
+              - generic [ref=e450]:
+                - link [ref=e630] [cursor=pointer]:
+                  - /url: https://www.independent.ie/podcasts/relegation-referendum-results-united-bottom-at-christmas-arsenals-runaway-title-stodgy-liverpool/a/166146732.html
+                  - generic [ref=e453]:
+                    - strong [ref=e454]: "Relegation referendum results: United bottom at Christmas? | Arsenal's runaway title | Stodgy Liverpool"
+                    - generic [ref=e455]:
+                      - text: independent.ie ·
+                      - time [ref=e456]: 14 Dec
+                - link [ref=e631] [cursor=pointer]:
+                  - /url: https://www.aa.com.tr/en/sports/mourinho-breaks-guardiola-s-la-liga-record-with-100-wins-in-131-games/4158580
+                  - generic [ref=e459]:
+                    - strong [ref=e460]: Mourinho breaks Guardiola’s La Liga record with 100 wins in 131 games
+                    - generic [ref=e461]:
+                      - text: aa.com.tr ·
+                      - time [ref=e462]: 14 Dec
+                - link [ref=e632] [cursor=pointer]:
+                  - /url: https://worldsoccertalk.com/news/fc-barcelona-news-and-rumors-today-december-14-2026/
+                  - generic [ref=e465]:
+                    - strong [ref=e466]: "FC Barcelona news and rumors today, December 14, 2026: Hansi Flick, Pau Cubarsí, Zaragoza, and more"
+                    - generic [ref=e467]:
+                      - text: worldsoccertalk.com ·
+                      - time [ref=e468]: 14 Dec
+                - link [ref=e633] [cursor=pointer]:
+                  - /url: https://worldsoccertalk.com/news/real-madrid-news-and-rumors-today-december-14-2026/
+                  - generic [ref=e471]:
+                    - strong [ref=e472]: "Real Madrid news and rumors today, December 14, 2026: Osasuna, Bernardo Silva, Mourinho, and more"
+                    - generic [ref=e473]:
+                      - text: worldsoccertalk.com ·
+                      - time [ref=e474]: 14 Dec
+        - group [ref=e476]:
+          - generic "Fixture update details" [ref=e634] [cursor=pointer]
+    - contentinfo [ref=e478]:
+      - generic [ref=e479]:
+        - generic [ref=e480]:
+          - link "NinetyPlus" [ref=e635] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=e482]: Four competitions. One matchday home.
+        - navigation "Footer navigation" [ref=e636]:
+          - link "Live matches" [ref=e637] [cursor=pointer]:
+            - /url: /live
+          - link "Standings" [ref=e638] [cursor=pointer]:
+            - /url: /standings
+          - link "Stadiums" [ref=e639] [cursor=pointer]:
+            - /url: /stadiums
+          - link "Football guides" [ref=e640] [cursor=pointer]:
+            - /url: /learn
+          - link "My library" [ref=e641] [cursor=pointer]:
+            - /url: /my-library
+        - generic [ref=e489]:
+          - generic [ref=e490]: Support NinetyPlus (₹)
+          - generic [ref=e491]:
+            - spinbutton "Support NinetyPlus (₹)" [ref=e642]: "100"
+            - button "Pay now" [ref=e643] [cursor=pointer]
+        - generic [ref=e494]: Made for your matchday.
+  - button "Open Next.js Dev Tools" [ref=e500] [cursor=pointer]
+  - alert [ref=e504]

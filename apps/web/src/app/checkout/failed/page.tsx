@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function FailedPage() { return <main className="mx-auto max-w-xl px-4 py-16"><h1 className="text-3xl font-black">Payment incomplete</h1><p className="mt-4">Your guide has not been unlocked. If you were charged, please contact support with your Razorpay payment ID before retrying.</p><Link href="/learn" className="mt-6 inline-block rounded-lg bg-primary px-5 py-3 font-bold text-primary-foreground">Back to guides</Link></main>; }

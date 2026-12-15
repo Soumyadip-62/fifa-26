@@ -18,16 +18,17 @@ import { HistoricalMatchEntity } from './history/entities/history.entity';
 import { TournamentEntity } from './history/entities/tournament.entity';
 import { QualifiedTeamEntity } from './points-table/entities/qualified-team.entity';
 import { ScheduleModule } from '@nestjs/schedule';
-import { NotificationService } from './notification/notification.service';
 import { NotificationModule } from './notification/notification.module';
 import { FirebaseModule } from './firebase/firebase.module';
 import { HealthModule } from './health/health.module';
 import { TournamentsModule } from './tournaments/tournaments.module';
 import { FootballModule } from './football/football.module';
+import { PaymentsModule } from './payments/payments.module';
 
 @Module({
   imports: [
     FootballModule,
+    PaymentsModule,
     TournamentsModule,
     MatchesModule,
     SearchModule,

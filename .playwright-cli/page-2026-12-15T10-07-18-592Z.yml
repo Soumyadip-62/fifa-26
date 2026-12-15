@@ -1,0 +1,64 @@
+- generic [ref=f52e1]:
+  - generic [ref=f52e2]:
+    - link "Skip to content" [ref=f52e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f52e4]:
+      - generic [ref=f52e5]:
+        - link "NinetyPlus home" [ref=f52e6] [cursor=pointer]:
+          - /url: /
+        - link "Search football" [ref=f52e8] [cursor=pointer]:
+          - /url: /search
+        - group [ref=f52e12]:
+          - generic "Browse football pages" [ref=f52e13] [cursor=pointer]
+        - button "Open profile settings" [ref=f52e15] [cursor=pointer]
+    - main [ref=f52e20]:
+      - navigation "Breadcrumb" [ref=f52e22]:
+        - link "Home" [ref=f52e23] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f52e26]: Search
+      - generic [ref=f52e27]:
+        - generic [ref=f52e28]:
+          - paragraph [ref=f52e29]: Everything football
+          - heading "Find your football" [level=1] [ref=f52e30]
+          - paragraph [ref=f52e31]: Search teams, players, competitions, fixtures and the latest stories.
+        - textbox "Search football" [active] [ref=f52e36]:
+          - /placeholder: Search teams, players, competitions, matches and news
+        - generic [ref=f52e37]:
+          - paragraph [ref=f52e41]: Start with a club, player or competition
+          - paragraph [ref=f52e42]: Try “Real”, “Arsenal” or “Champions League”.
+    - navigation "Mobile navigation" [ref=f52e44]:
+      - link "Home" [ref=f52e45] [cursor=pointer]:
+        - /url: /
+      - link "Matches" [ref=f52e49] [cursor=pointer]:
+        - /url: /matches
+      - link "Competitions" [ref=f52e52] [cursor=pointer]:
+        - /url: /competitions
+      - link "News" [ref=f52e59] [cursor=pointer]:
+        - /url: /news
+      - link "Saved" [ref=f52e63] [cursor=pointer]:
+        - /url: /favourites
+    - contentinfo [ref=f52e66]:
+      - generic [ref=f52e67]:
+        - generic [ref=f52e68]:
+          - link "NinetyPlus" [ref=f52e69] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=f52e70]: Four competitions. One matchday home.
+        - navigation "Footer navigation" [ref=f52e71]:
+          - link "Live matches" [ref=f52e72] [cursor=pointer]:
+            - /url: /live
+          - link "Standings" [ref=f52e73] [cursor=pointer]:
+            - /url: /standings
+          - link "Stadiums" [ref=f52e74] [cursor=pointer]:
+            - /url: /stadiums
+          - link "Football guides" [ref=f52e75] [cursor=pointer]:
+            - /url: /learn
+          - link "My library" [ref=f52e76] [cursor=pointer]:
+            - /url: /my-library
+        - generic [ref=f52e77]:
+          - generic [ref=f52e78]: Support NinetyPlus (₹)
+          - generic [ref=f52e79]:
+            - spinbutton "Support NinetyPlus (₹)" [ref=f52e80]: "100"
+            - button "Pay now" [ref=f52e81] [cursor=pointer]
+        - generic [ref=f52e82]: Made for your matchday.
+  - button "Open Next.js Dev Tools" [ref=f52e88] [cursor=pointer]
+  - alert [ref=f52e92]
