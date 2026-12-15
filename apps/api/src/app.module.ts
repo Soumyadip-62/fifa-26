@@ -39,6 +39,8 @@ import { PaymentsModule } from './payments/payments.module';
     UserModule,
     ConfigModule.forRoot({
       isGlobal: true,
+      envFilePath:
+        process.env.NODE_ENV === 'production' ? '.env' : ['.env.local', '.env'],
     }),
     ScheduleModule.forRoot(),
     TypeOrmModule.forRoot({
@@ -52,7 +54,7 @@ import { PaymentsModule } from './payments/payments.module';
         QualifiedTeamEntity,
       ],
       autoLoadEntities: true,
-      synchronize: true,
+      synchronize: false,
       ssl: {
         rejectUnauthorized: false,
       },

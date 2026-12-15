@@ -13,6 +13,9 @@ const labels: Record<string, string> = {
   news: "Newsroom",
   learn: "Football Guides",
   "my-library": "My Library",
+  checkout: "Checkout",
+  success: "Payment confirmation",
+  failed: "Payment unsuccessful",
   "formation-decoder": "Formation Decoder",
   "offside-finally-explained": "Offside, Finally Explained",
   "yellow-card-vs-red-card": "Yellow Card vs Red Card",
@@ -63,8 +66,8 @@ export function PageContext() {
         <ChevronRight aria-hidden="true" />
         {nested && labels[section] ? (
           <>
-            {section === "settings" ? (
-              <span>Settings</span>
+            {section === "settings" || section === "checkout" ? (
+              <span>{labels[section]}</span>
             ) : (
               <Link href={`/${section}`}>{labels[section]}</Link>
             )}
