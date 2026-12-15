@@ -1,16 +1,18 @@
 # Digital products setup
 
-The four source PDFs are in `apps/api/ebooks`. The backend uses the existing PostgreSQL connection through TypeORM. It has no customer sign-in or email sender. The paywall adds database-backed prices, Razorpay Test Mode checkout, a verified webhook, and private Supabase downloads. The library currently stores 30-day purchase tokens in the buyer's browser; cross-device email recovery needs an email provider and verified email-link flow.
+The four source PDFs are in `apps/api/ebooks`. The backend uses PostgreSQL through TypeORM. It has no customer sign-in. New checkouts save a private recovery key before opening Razorpay and offer a downloadable copy. Buyers can use that key on another device to recover an eligible purchase. The optional Resend sender queues a receipt with a separate private recovery key when payment capture creates the purchase. Follow [PURCHASE_EMAIL_SETUP.md](PURCHASE_EMAIL_SETUP.md) to activate it. An email address alone does not prove ownership.
 
 ## Database
 
-Apply `apps/api/src/payments/digital-products.sql` to the database named by `DATABASE_URL` before starting the API. The script is idempotent and seeds the four products. From `apps/api`, run:
+Apply the versioned migrations to the database named by `DATABASE_URL` before starting the API. From `apps/api`, run:
 
 ```sh
-npm run db:setup-digital-products
+npm run db:migrate
 ```
 
-The five paywall tables and two supporting tables have RLS enabled with no public policies. Use a privileged backend database role as the existing app does. Do not expose this connection string to the browser.
+The legacy `db:setup-digital-products` command now delegates to this runner. For a compiled deployment use `npm run db:migrate:prod`. The Render start command runs migrations before starting NestJS. If the service is configured manually rather than through `render.yaml`, update its start command too. ORM synchronization is disabled, including in data-maintenance scripts. Applied migration checksums are verified; add a new numbered migration instead of editing an applied file. Initial seeds preserve existing product prices.
+
+Paywall tables, the webhook inbox, refunds, and migration history have RLS enabled without public policies. Use a privileged backend migration role; never expose the connection string to the browser. See `IMMEDIATE_FIXES.md` for deployment, backup and rollback steps.
 
 ## Storage
 
@@ -26,7 +28,9 @@ The script checks that `digital-products` is private and uploads the four existi
 
 Generate a fresh **Test Mode** key pair in Razorpay. Put its ID and secret in the API environment and the same ID in `NEXT_PUBLIC_RAZORPAY_KEY_ID` for the web app. The old key pair in local `.env` caused an expired-key error and must be replaced. Do not use live keys; the new store refuses non-test IDs. Restart the API and rebuild the Next.js app after changing variables.
 
-Create a Razorpay webhook endpoint at `<API_BASE_URL>/payments/webhook`, subscribe to `payment.captured`, `payment.failed`, `payment.refunded`, and `order.paid`, and set its signing secret as `RAZORPAY_WEBHOOK_SECRET`. Set `APP_BASE_URL` to the web origin for the Checkout redirect flow; the API falls back to the existing `FRONTEND_URL`. In local development, set `APP_BASE_URL=http://localhost:14000` and restart the API.
+Create a Razorpay webhook endpoint at `<API_BASE_URL>/payments/webhook`, subscribe to `payment.captured`, `payment.failed`, `order.paid`, `refund.created`, `refund.processed`, and `refund.failed`, and set its signing secret as `RAZORPAY_WEBHOOK_SECRET`. Production uses `APP_BASE_URL=https://www.wccompanion.online` and `FRONTEND_URL=https://www.wccompanion.online`. The backend chooses the final Checkout redirect from `APP_BASE_URL`, falling back to `FRONTEND_URL`; Razorpay's callback itself remains `<API_BASE_URL>/payments/callback`. Save and deploy backend environment changes for them to take effect. In local development, set `APP_BASE_URL=http://localhost:14000` and restart the API.
+
+Processed refunds are deduplicated by refund ID. Partial refunds retain access; processed refunds totaling the payment amount revoke access. Failed refunds do not revoke access. Late capture events cannot reinstate a refunded purchase. The verified webhook inbox retains unresolved events for retries. A bounded minute job reconciles up to 20 recent orders and 20 pending events per run; each order is claimed for five minutes across instances. Monitor pending-event age and reconciliation backlog. The process must be running for scheduled reconciliation; buyer status checks also attempt reconciliation.
 
 ## Verification
 
@@ -37,4 +41,4 @@ Create a Razorpay webhook endpoint at `<API_BASE_URL>/payments/webhook`, subscri
 5. Deliver the same signed webhook twice and check one `purchases` row per order and product.
 6. Confirm invalid or expired access tokens return 401 and the Supabase bucket remains private.
 
-The browser's local library is not an account. Clearing storage or switching devices loses its 30-day tokens. Add an email sender and verified email recovery before promising persistent cross-device access. Do not activate production payments until this flow has been tested end to end with fresh Test Mode credentials.
+The browser's local library is not an account. New purchases can be restored using the saved or emailed recovery key, without extending the original 30-day entitlement. Existing purchases created before these changes are not automatically emailed; preserve their existing browser tokens. Email delivery requires Resend configuration and a running backend worker. Do not activate live payments until sandbox checkout, refund delivery, deployed migration compatibility, and infrastructure checks pass.

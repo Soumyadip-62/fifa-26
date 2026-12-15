@@ -22,7 +22,7 @@ const AppDataSource = new DataSource({
   type: 'postgres',
   url: databaseUrl,
   entities: [TeamEntity, MatchEntity, TournamentEntity, HistoricalMatchEntity],
-  synchronize: true,
+  synchronize: false,
   ssl: {
     rejectUnauthorized: false,
   },

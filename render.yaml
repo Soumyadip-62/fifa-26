@@ -3,8 +3,8 @@ services:
     name: fifa26-api
     runtime: node
     plan: free
-    buildCommand: pnpm install --frozen-lockfile=false --prod=false && pnpm --filter api build
-    startCommand: pnpm --filter api start:prod
+    buildCommand: pnpm install --frozen-lockfile --prod=false && pnpm --filter api build
+    startCommand: pnpm --filter api db:migrate:prod && pnpm --filter api start:prod
     buildFilter:
       paths:
         - apps/api/**
@@ -26,7 +26,10 @@ services:
         value: 8
 
       - key: FRONTEND_URL
-        sync: false
+        value: https://www.wccompanion.online
+
+      - key: APP_BASE_URL
+        value: https://www.wccompanion.online
 
       - key: FOOTBALL_SCHEDULER
         value: process

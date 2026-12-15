@@ -40,7 +40,7 @@ export async function migrateDb() {
   await sourceClient.connect();
   console.log('Connected to Source DB.');
 
-  console.log('Connecting to Target Database (Supabase) via TypeORM for table synchronization...');
+  console.log('Connecting to Target Database (Supabase); reviewed migrations must already be applied...');
   const targetDataSource = new DataSource({
     type: 'postgres',
     url: targetUrl,
@@ -51,11 +51,11 @@ export async function migrateDb() {
       TournamentEntity,
       QualifiedTeamEntity,
     ],
-    synchronize: true, // Automatically creates tables in Supabase
+    synchronize: false, // Apply reviewed db:migrate migrations to the target first.
     ssl: { rejectUnauthorized: false },
   });
   await targetDataSource.initialize();
-  console.log('Connected to Target DB and synchronized schema.\n');
+  console.log('Connected to Target DB without schema synchronization.\n');
 
   const tables = ['teams', 'matches', 'tournaments', 'historical_matches', 'qualified_teams'];
 
