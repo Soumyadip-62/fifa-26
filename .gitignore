@@ -15,6 +15,17 @@ node_modules
 # Testing
 coverage
 
+# Generated screenshots (keep local; do not commit)
+/output/**/*.png
+/output/**/*.jpg
+/output/**/*.jpeg
+/output/**/*.webp
+/output/**/*.gif
+/.playwright-cli/**/*.png
+/.playwright-cli/**/*.jpg
+/.playwright-cli/**/*.jpeg
+/.playwright-cli/**/*.webp
+
 # Turbo
 .turbo
 
