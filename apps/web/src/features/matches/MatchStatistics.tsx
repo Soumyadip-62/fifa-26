@@ -5,6 +5,7 @@ import { MatchEmpty, MatchPanel } from "./MatchPanel";
 
 export function MatchStatistics({ details }: { details: MatchDetails }) {
   const { stats, homeTeam, awayTeam } = details;
+  const pitchStats = details.pitchApi?.stats;
   const published = stats.filter(
     (stat) => Number.isFinite(stat.home) && Number.isFinite(stat.away),
   );
@@ -31,7 +32,50 @@ export function MatchStatistics({ details }: { details: MatchDetails }) {
           </span>
         ))}
       </div>
-      {published.length ? (
+      {pitchStats?.available ? (
+        <div className="nm-pitch-stat-periods">
+          {pitchStats.periods.map((period) => (
+            <details key={period.period} className="nm-pitch-stat-period">
+              <summary>{period.period}</summary>
+              {period.groups.map((group) => (
+                <div key={group.name} className="nm-pitch-stat-group">
+                  <h3>{group.name}</h3>
+                  <dl className="nm-stat-list">
+                    {group.items.map((stat) => {
+                      const total =
+                        (stat.home.value ?? 0) + (stat.away.value ?? 0);
+                      const width =
+                        stat.home.value === null ||
+                        stat.away.value === null ||
+                        total <= 0
+                          ? null
+                          : Math.max(
+                              0,
+                              Math.min(100, (stat.home.value / total) * 100),
+                            );
+                      return (
+                        <div key={stat.key} className="nm-stat-label">
+                          <dt>{stat.title}</dt>
+                          <dd className="nm-stat-home">{stat.home.display}</dd>
+                          <dd className="nm-stat-away">{stat.away.display}</dd>
+                          <dd
+                            className={`nm-stat-track ${width === null ? "is-empty" : ""}`}
+                            aria-hidden="true"
+                          >
+                            {width === null ? null : (
+                              <span style={{ width: `${width}%` }} />
+                            )}
+                          </dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
+                </div>
+              ))}
+            </details>
+          ))}
+        </div>
+      ) : published.length ? (
         <dl className="nm-stat-list">
           {published.map((stat) => {
             const total = stat.home + stat.away;

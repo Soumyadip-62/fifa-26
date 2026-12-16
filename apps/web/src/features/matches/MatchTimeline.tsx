@@ -31,7 +31,26 @@ function EventIcon({ type }: { type: MatchEvent["type"] }) {
 
 export function MatchTimeline({ details }: { details: MatchDetails }) {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
-  const { match, events, homeTeam, awayTeam } = details;
+  const { match, homeTeam, awayTeam } = details;
+  const events = details.pitchApi?.timeline?.available
+    ? details.pitchApi.timeline.events.map((event) => ({
+        id: event.id,
+        matchId: match.id,
+        minute: event.minute,
+        type: event.type,
+        teamId: event.teamId,
+        playerId: event.playerId,
+        label: event.label,
+        detail: [
+          event.detail,
+          event.score && event.type === "goal"
+            ? `${event.score.home ?? "—"}-${event.score.away ?? "—"}`
+            : undefined,
+        ]
+          .filter(Boolean)
+          .join(" · "),
+      }))
+    : details.events;
   const state = details.availability?.events?.state;
   const pending =
     state === "pending" || (!state && match.status === "upcoming");
@@ -115,9 +134,7 @@ export function MatchTimeline({ details }: { details: MatchDetails }) {
                   <strong>{event.label}</strong>
                   <span>
                     {label}
-                    {event.detail && event.type === "substitution"
-                      ? ` · ${event.detail}`
-                      : ""}
+                    {event.detail ? ` · ${event.detail}` : ""}
                   </span>
                 </div>
                 {team?.logoUrl ? (

@@ -202,9 +202,17 @@ export async function getPlatformMatch(
   id: string,
 ): Promise<MatchDetails | null> {
   try {
-    const match = await footballRequest<MatchDetails>(
-      `/matches/${encodeURIComponent(id)}`,
+    const response = await fetch(
+      apiUrl(`/football/matches/${encodeURIComponent(id)}`),
+      { cache: "no-store", signal: AbortSignal.timeout(45_000) },
     );
+    if (!response.ok)
+      throw new Error(
+        response.status === 404
+          ? "Football record not found."
+          : "Football data is temporarily unavailable.",
+      );
+    const match = (await response.json()) as MatchDetails;
     return isActiveCompetition(match.match.competitionId) ? match : null;
   } catch (e) {
     if (e instanceof Error && e.message === "Football record not found.")

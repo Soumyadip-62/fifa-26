@@ -2,6 +2,7 @@ import {
   BadRequestException,
   Injectable,
   NotFoundException,
+  Optional,
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { DataSource } from 'typeorm';
@@ -29,6 +30,7 @@ import {
 } from '../tournaments/tournaments.service';
 import { FootballDataClient } from '../football-data/football-data.client';
 import { NewsService } from '../news/news.service';
+import { PitchApiService } from '../pitchapi/pitchapi.service';
 import { matchAvailability, matchMetadata } from './match-metadata';
 import { matchNewsRelevance, matchNewsSearch } from '../news/match-news';
 import { FootballReadCache, matchCacheTtl } from './football-cache';
@@ -76,6 +78,7 @@ export class FootballService {
     private readonly tournaments: TournamentsService,
     private readonly news: NewsService,
     private readonly provider: FootballDataClient,
+    @Optional() private readonly pitchApi?: PitchApiService,
   ) {
     this.matchPageReader = new MatchPageReader(db);
   }
@@ -1255,6 +1258,16 @@ export class FootballService {
           name: 'Venue to be confirmed',
           imageUrl: '/assets/images/stadiums/default-stadium.svg',
         };
+    const pitchApi = this.pitchApi
+      ? await this.pitchApi.detail({
+      id: match.id,
+      competitionId: match.competitionId,
+      kickoff: match.kickoff,
+      homeTeamName: homeTeam.name,
+      awayTeamName: awayTeam.name,
+      status: match.status,
+    })
+      : undefined;
     return {
       match: detailedMatch,
       score: metadata.score,
@@ -1267,6 +1280,7 @@ export class FootballService {
       events: events.sort((a, b) => parseInt(a.minute) - parseInt(b.minute)),
       lineups,
       stats,
+      pitchApi,
       relatedNews: (await this.cachedNews(match.competitionId))
         .filter(
           (a) =>

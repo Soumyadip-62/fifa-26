@@ -11,6 +11,7 @@ import { MatchHero } from "./MatchHero";
 import { MatchTimeline } from "./MatchTimeline";
 import { MatchStatistics } from "./MatchStatistics";
 import { MatchLineups } from "./MatchLineups";
+import { MatchPlayerStatistics } from "./MatchPlayerStatistics";
 import {
   MatchCoaches,
   MatchInformation,
@@ -31,7 +32,7 @@ export function MatchCentre(details: MatchDetails) {
     const interval = window.setInterval(() => {
       if (document.visibilityState === "visible")
         startTransition(() => router.refresh());
-    }, 60_000);
+    }, 10_000);
     return () => window.clearInterval(interval);
   }, [match.status, router]);
 
@@ -121,7 +122,7 @@ export function MatchCentre(details: MatchDetails) {
         <div className="nm-live-update" role="status">
           <span />
           <span>
-            {refreshing ? "Updating match…" : "Live updates every minute"}
+            {refreshing ? "Updating match…" : "Live updates every 10 seconds"}
           </span>
           <button
             type="button"
@@ -148,8 +149,9 @@ export function MatchCentre(details: MatchDetails) {
           />
         </div>
         <MatchTimeline details={details} />
-        <MatchStatistics details={details} />
         <MatchLineups details={details} />
+        <MatchStatistics details={details} />
+        <MatchPlayerStatistics details={details} />
         <MatchNews details={details} />
       </div>
     </div>

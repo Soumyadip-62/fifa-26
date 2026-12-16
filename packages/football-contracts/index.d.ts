@@ -1,9 +1,5 @@
 export type CompetitionId =
-  | "world-cup"
-  | "ucl"
-  | "premier-league"
-  | "la-liga"
-  | "bundesliga";
+  "world-cup" | "ucl" | "premier-league" | "la-liga" | "bundesliga";
 
 export type FixtureStatus =
   | "live"
@@ -57,7 +53,7 @@ export type FootballTeam = {
 
 export type FootballPlayer = {
   biography?: string | null;
-  statisticsScope?: {competitionId:CompetitionId;season:number};
+  statisticsScope?: { competitionId: CompetitionId; season: number };
   id: string;
   name: string;
   teamId: string;
@@ -103,10 +99,10 @@ export type FootballMatch = {
 };
 
 export type MatchListItem = {
-  match: Omit<FootballMatch, 'stadiumId'>;
+  match: Omit<FootballMatch, "stadiumId">;
   competition: Competition;
-  homeTeam: Pick<FootballTeam, 'name' | 'shortName' | 'logoUrl'>;
-  awayTeam: Pick<FootballTeam, 'name' | 'shortName' | 'logoUrl'>;
+  homeTeam: Pick<FootballTeam, "name" | "shortName" | "logoUrl">;
+  awayTeam: Pick<FootballTeam, "name" | "shortName" | "logoUrl">;
 };
 
 export type MatchPageResponse = {
@@ -189,7 +185,114 @@ export type MatchDetails = {
   events: MatchEvent[];
   lineups: Lineup[];
   stats: MatchStat[];
+  pitchApi?: PitchMatchDetail;
   relatedNews: FootballNews[];
+};
+
+export type PitchValue = {
+  value: number | null;
+  percentage?: number;
+  display: string;
+};
+export type PitchSection<T> = T | { available: false; reason: string };
+export type PitchLineupPlayer = {
+  name: string;
+  imageUrl?: string;
+  shirtNumber: string;
+  positionId: number;
+  captain: boolean;
+  x: number;
+  y: number;
+};
+export type PitchMatchDetail = {
+  lineups: PitchSection<{
+    available: true;
+    home: {
+      formation: string;
+      confirmed: boolean;
+      coach?: string;
+      starters: PitchLineupPlayer[];
+      substitutes: PitchLineupPlayer[];
+    };
+    away: {
+      formation: string;
+      confirmed: boolean;
+      coach?: string;
+      starters: PitchLineupPlayer[];
+      substitutes: PitchLineupPlayer[];
+    };
+  }>;
+  stats: PitchSection<{
+    available: true;
+    periods: {
+      period: string;
+      groups: {
+        name: string;
+        items: {
+          key: string;
+          title: string;
+          formatType: string;
+          home: PitchValue;
+          away: PitchValue;
+        }[];
+      }[];
+    }[];
+  }>;
+  players: PitchSection<{
+    available: true;
+    players: {
+      name: string;
+      imageUrl?: string;
+      teamId: string;
+      stats: Record<string, Record<string, PitchValue>>;
+    }[];
+  }>;
+  timeline: PitchSection<{
+    available: true;
+    events: {
+      id: string;
+      minute: string;
+      type: "goal" | "yellow" | "red" | "substitution";
+      teamId?: string;
+      playerId?: string;
+      playerName?: string;
+      playerImageUrl?: string;
+      label: string;
+      detail?: string;
+      score?: MatchScorePair;
+    }[];
+  }>;
+  live: PitchSection<{
+    available: true;
+    status: string;
+    live: boolean;
+    clock?: { display?: string; minute?: number };
+    score?: MatchScorePair;
+    events: {
+      type: string;
+      event_type?: string;
+      minute?: number;
+      minute_added?: number;
+      team_id?: string;
+      player?: unknown;
+      player_in?: unknown;
+      player_out?: unknown;
+      score_home?: number | null;
+      score_away?: number | null;
+      is_own_goal?: boolean;
+      is_penalty?: boolean;
+      label: string;
+    }[];
+    stats: {
+      group: string;
+      key: string;
+      title: string;
+      home: PitchValue;
+      away: PitchValue;
+    }[];
+    fetchedAt?: string;
+    stale?: boolean;
+  }>;
 };
 
 export type MatchStat = {
@@ -251,11 +354,50 @@ export type BracketRound = {
   }>;
 };
 
-export type Availability = { state: "available" | "empty" | "unavailable" | "unsupported" | "stale" | "pending" | "not_applicable"; message?: string; fetchedAt?: string | null };
-export type FootballSnapshot = { competitions: Competition[]; teams: FootballTeam[]; players: FootballPlayer[]; stadiums: Stadium[]; matches: FootballMatch[]; news: FootballNews[]; errors: Partial<Record<CompetitionId, string>>; availability: Record<string, Availability> };
-export type DevicePreferences = { version: 1; teamIds: string[]; playerIds: string[]; competitionIds: string[]; matchIds: string[]; reminders: Record<string, number[]>; notifications: { enabled: boolean; kickoff30: boolean; kickoff10: boolean; finalScore: boolean } };
+export type Availability = {
+  state:
+    | "available"
+    | "empty"
+    | "unavailable"
+    | "unsupported"
+    | "stale"
+    | "pending"
+    | "not_applicable";
+  message?: string;
+  fetchedAt?: string | null;
+};
+export type FootballSnapshot = {
+  competitions: Competition[];
+  teams: FootballTeam[];
+  players: FootballPlayer[];
+  stadiums: Stadium[];
+  matches: FootballMatch[];
+  news: FootballNews[];
+  errors: Partial<Record<CompetitionId, string>>;
+  availability: Record<string, Availability>;
+};
+export type DevicePreferences = {
+  version: 1;
+  teamIds: string[];
+  playerIds: string[];
+  competitionIds: string[];
+  matchIds: string[];
+  reminders: Record<string, number[]>;
+  notifications: {
+    enabled: boolean;
+    kickoff30: boolean;
+    kickoff10: boolean;
+    finalScore: boolean;
+  };
+};
 export type CatalogKind = "teams" | "players" | "stadiums";
-export type DirectoryPage<T> = { items: T[]; total: number; page: number; pageSize: number; availability: Availability };
+export type DirectoryPage<T> = {
+  items: T[];
+  total: number;
+  page: number;
+  pageSize: number;
+  availability: Availability;
+};
 
 /** Four-digit starting year of a successfully imported competition season. */
 export type Season = number;
