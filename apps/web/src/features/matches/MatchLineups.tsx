@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import Image from "next/image";
 import { UsersRound, ShieldCheck } from "lucide-react";
 import type { Lineup, MatchDetails } from "@/types/football";
+import { PlayerAvatar } from "@/components/common/PlayerAvatar";
 import { MatchPanel } from "./MatchPanel";
 
 function formation(value?: string) {
@@ -11,6 +12,27 @@ function formation(value?: string) {
     lines.reduce((a, b) => a + b, 0) === 10
     ? [1, ...lines]
     : null;
+}
+
+function playerLabelPosition(x: number, y: number) {
+  if (x <= 0.15) return "left";
+  if (x >= 0.85) return "right";
+  if (x <= 0.35) return "right";
+  if (x >= 0.65) return "left";
+  return y < 0.5 ? "bottom" : "top";
+}
+
+function playerInitials(name: string) {
+  return (
+    name
+      .trim()
+      .split(/\s+/)
+      .map((part) => part[0])
+      .filter(Boolean)
+      .slice(0, 2)
+      .join("")
+      .toUpperCase() || "?"
+  );
 }
 
 function FormationShape({
@@ -47,7 +69,128 @@ function FormationShape({
   );
 }
 
+function PitchLineupPanel({ details }: { details: MatchDetails }) {
+  const data = details.pitchApi?.lineups;
+  if (!data?.available) return null;
+  const sides = [
+    [details.homeTeam, data.home],
+    [details.awayTeam, data.away],
+  ] as const;
+  return (
+    <MatchPanel title="Team lineups" icon={UsersRound} className="nm-lineups">
+      <div className="nm-lineup-content has-players nm-pitchapi-lineup">
+        <div className="nm-pitch-wrap">
+          <div className="nm-pitch" role="img" aria-label="Match formations">
+            <div className="nm-pitch-boundary" aria-hidden="true">
+              <span className="nm-pitch-half" />
+              <span className="nm-pitch-circle" />
+              <span className="nm-pitch-box home" />
+              <span className="nm-pitch-box away" />
+              <span className="nm-pitch-six home" />
+              <span className="nm-pitch-six away" />
+            </div>
+            {sides.map(([team, lineup]) => (
+              <div
+                key={team.id}
+                className={`nm-pitch-side nm-pitch-side-${team.id === details.homeTeam.id ? "home" : "away"}`}
+              >
+                {lineup.starters.map((player) => (
+                  <span
+                    key={player.name}
+                    className={`nm-pitch-player nm-pitch-player-label-${playerLabelPosition(player.x, player.y)}`}
+                    style={{
+                      left: `${player.x * 100}%`,
+                      top: `${player.y * 100}%`,
+                    }}
+                    title={`${player.shirtNumber} ${player.name}`}
+                  >
+                    <PlayerAvatar
+                      name={player.name}
+                      imageUrl={player.imageUrl}
+                      className="nm-pitch-player-avatar"
+                    />
+                    <b>{player.shirtNumber}</b>
+                    <span
+                      className="nm-pitch-player-name"
+                      aria-label={player.name}
+                    >
+                      {playerInitials(player.name)}
+                    </span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+          <span className="nm-pitch-caption">
+            {sides
+              .map(
+                ([team, lineup]) =>
+                  `${team.shortName || team.name} ${lineup.formation}`,
+              )
+              .join(" · ")}
+          </span>
+        </div>
+        <div className="nm-rosters">
+          <h3>
+            <ShieldCheck aria-hidden="true" /> Starting XI
+          </h3>
+          {sides.map(([team, lineup]) => (
+            <div key={team.id} className="nm-roster-team">
+              <h4>
+                {team.logoUrl ? (
+                  <Image src={team.logoUrl} alt="" width={20} height={24} />
+                ) : null}
+                {team.name}
+                <small>{lineup.confirmed ? "Confirmed" : "Predicted"}</small>
+              </h4>
+              {lineup.coach ? (
+                <p className="nm-lineup-coach">Coach: {lineup.coach}</p>
+              ) : null}
+              <ul>
+                {lineup.starters.map((player) => (
+                  <li key={player.name}>
+                    <PlayerAvatar
+                      name={player.name}
+                      imageUrl={player.imageUrl}
+                      className="nm-lineup-avatar"
+                    />
+                    <span>
+                      <b>{player.shirtNumber}</b> {player.name}
+                      {player.captain ? " (C)" : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <details className="nm-substitutes">
+                <summary>
+                  Bench <span>{lineup.substitutes.length}</span>
+                </summary>
+                <ul>
+                  {lineup.substitutes.map((player) => (
+                    <li key={player.name}>
+                      <PlayerAvatar
+                        name={player.name}
+                        imageUrl={player.imageUrl}
+                        className="nm-lineup-avatar"
+                      />
+                      <span>
+                        <b>{player.shirtNumber}</b> {player.name}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </div>
+          ))}
+        </div>
+      </div>
+    </MatchPanel>
+  );
+}
+
 export function MatchLineups({ details }: { details: MatchDetails }) {
+  if (details.pitchApi?.lineups?.available)
+    return <PitchLineupPanel details={details} />;
   const { homeTeam, awayTeam, lineups } = details;
   const state = details.availability?.lineups?.state;
   const pending =

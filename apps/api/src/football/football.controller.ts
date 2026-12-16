@@ -106,6 +106,21 @@ export class FootballController {
   @Get('matches/:id') details(@Param('id') id: string) {
     return this.football.details(id);
   }
+  @Get('matches/:id/lineups') async lineups(@Param('id') id: string) {
+    return (await this.football.details(id)).pitchApi?.lineups;
+  }
+  @Get('matches/:id/stats') async matchStats(@Param('id') id: string) {
+    return (await this.football.details(id)).pitchApi?.stats;
+  }
+  @Get('matches/:id/players') async matchPlayers(@Param('id') id: string) {
+    return (await this.football.details(id)).pitchApi?.players;
+  }
+  @Get('matches/:id/timeline') async matchTimeline(@Param('id') id: string) {
+    return (await this.football.details(id)).pitchApi?.timeline;
+  }
+  @Get('matches/:id/live') async matchLive(@Param('id') id: string) {
+    return (await this.football.details(id)).pitchApi?.live;
+  }
   @Get('matches/:id/news') matchNews(@Param('id') id: string) {
     return this.football.relatedNews('matches', id);
   }

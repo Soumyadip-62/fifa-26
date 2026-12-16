@@ -342,14 +342,17 @@
 .nm-lineups {
   order: 4;
 }
-.nm-coaches {
+.nm-player-stats {
   order: 5;
 }
-.nm-venue {
+.nm-coaches {
   order: 6;
 }
-.nm-news {
+.nm-venue {
   order: 7;
+}
+.nm-news {
+  order: 8;
 }
 .nm-info-list {
   margin: 0;
@@ -587,6 +590,175 @@
 }
 .nm-stat-track.is-empty {
   background: #273a3e;
+}
+.nm-pitch-stat-period {
+  border-top: 1px solid var(--nm-line);
+  padding-top: 8px;
+}
+.nm-pitch-stat-period + .nm-pitch-stat-period {
+  margin-top: 14px;
+}
+.nm-pitch-stat-period > summary {
+  cursor: pointer;
+  color: var(--nm-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.nm-pitch-stat-group + .nm-pitch-stat-group {
+  margin-top: 16px;
+}
+.nm-pitch-stat-group h3 {
+  margin: 10px 0 8px;
+  color: var(--nm-green);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.nm-pitchapi-lineup .nm-roster-team h4 small {
+  margin-left: auto;
+  color: var(--nm-muted);
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.nm-pitchapi-lineup .nm-roster-team li {
+  gap: 8px;
+}
+.nm-lineup-coach {
+  margin: -2px 0 8px;
+  color: var(--nm-muted);
+  font-size: 10px;
+}
+.nm-lineup-avatar {
+  width: 25px !important;
+  height: 25px !important;
+  flex-shrink: 0;
+}
+.nm-pitch-player {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  width: clamp(22px, 2.5vw, 30px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  place-items: center;
+  border: 1px solid #baffdf;
+  border-radius: 50%;
+  background: #087b54;
+  box-shadow: 0 2px 7px #0009;
+  color: #f1fff8;
+  font-size: 10px;
+  font-weight: 800;
+}
+.nm-pitch-player-avatar {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  background: transparent;
+}
+.nm-pitch-player > b {
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  display: grid;
+  min-width: 14px;
+  height: 14px;
+  place-items: center;
+  border: 1px solid #baffdf;
+  border-radius: 99px;
+  background: #087b54;
+  color: #f1fff8;
+  font-size: 8px;
+  line-height: 1;
+}
+.nm-pitch-player-name {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  max-width: 92px;
+  overflow: hidden;
+  padding: 2px 5px;
+  transform: translateX(-50%);
+  border: 1px solid #baffdf38;
+  border-radius: 4px;
+  background: #031b14e8;
+  color: #edfff8;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nm-pitch-player-label-left .nm-pitch-player-name {
+  top: 50%;
+  left: auto;
+  right: calc(100% + 6px);
+  transform: translateY(-50%);
+}
+.nm-pitch-player-label-right .nm-pitch-player-name {
+  top: 50%;
+  left: calc(100% + 6px);
+  transform: translateY(-50%);
+}
+.nm-pitch-player-label-top .nm-pitch-player-name {
+  top: auto;
+  bottom: calc(100% + 5px);
+}
+.nm-pitch-side-away .nm-pitch-player {
+  border-color: #dfccff;
+  background: #6040a9;
+}
+.nm-pitch-side-away .nm-pitch-player > b {
+  border-color: #dfccff;
+  background: #6040a9;
+}
+.nm-pitch-side {
+  position: absolute;
+  inset: 0;
+}
+.nm-player-table-wrap {
+  overflow-x: auto;
+  margin-inline: -2px;
+}
+.nm-player-table {
+  width: 100%;
+  min-width: 610px;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.nm-player-table th,
+.nm-player-table td {
+  padding: 9px 8px;
+  border-top: 1px solid var(--nm-line);
+  text-align: right;
+  white-space: nowrap;
+}
+.nm-player-table thead th {
+  border-top: 0;
+  color: var(--nm-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.nm-player-table th:first-child,
+.nm-player-table td:first-child {
+  text-align: left;
+}
+.nm-player-table tbody th {
+  color: #e5f4ef;
+  font-weight: 650;
+}
+.nm-player-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.nm-player-avatar {
+  width: 29px !important;
+  height: 29px !important;
 }
 .nm-team-switch {
   display: grid;
@@ -950,7 +1122,7 @@
 @media (min-width: 768px) {
   .nm-dashboard {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-    grid-template-areas: "timeline stats" "lineups lineups" "sidebar sidebar" "news news";
+    grid-template-areas: "timeline timeline" "lineups lineups" "stats stats" "playerstats playerstats" "sidebar sidebar" "news news";
   }
   .nm-sidebar {
     display: grid;
@@ -970,6 +1142,9 @@
   }
   .nm-lineups {
     grid-area: lineups;
+  }
+  .nm-player-stats {
+    grid-area: playerstats;
   }
   .nm-news {
     grid-area: news;
@@ -1008,7 +1183,7 @@
         260px,
         0.9fr
       );
-    grid-template-areas: "sidebar timeline stats" "sidebar lineups lineups" "news news news";
+    grid-template-areas: "sidebar timeline timeline" "sidebar lineups lineups" "sidebar stats stats" "sidebar playerstats playerstats" "news news news";
   }
   .nm-news-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
