@@ -38,7 +38,18 @@ services:
         sync: false
 
       - key: FOOTBALL_PUSH_ENABLED
-        value: false
+        value: true
+
+      # Firebase Admin credentials used by the backend reminder worker.
+      # Keep these as Render-managed secrets; never put their values in git.
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
 
       - key: ADMIN_SECRET
         sync: false
