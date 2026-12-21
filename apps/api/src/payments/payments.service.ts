@@ -116,7 +116,7 @@ export class PaymentsService {
     // in INR, and within the support cap before reporting success.
     let payment: {
       status?: string;
-      amount?: number;
+      amount?: number | string;
       currency?: string;
       order_id?: string;
     };
@@ -128,13 +128,14 @@ export class PaymentsService {
         'Could not confirm payment with the provider.',
       );
     }
+    const capturedAmount = Number(payment.amount);
     if (
       payment.status !== 'captured' ||
       payment.order_id !== razorpay_order_id ||
       payment.currency !== 'INR' ||
-      !Number.isSafeInteger(payment.amount) ||
-      (payment.amount as number) < 100 ||
-      (payment.amount as number) > MAX_SUPPORT_AMOUNT_PAISE
+      !Number.isSafeInteger(capturedAmount) ||
+      capturedAmount < 100 ||
+      capturedAmount > MAX_SUPPORT_AMOUNT_PAISE
     ) {
       throw new BadRequestException('Payment was not captured as expected.');
     }
