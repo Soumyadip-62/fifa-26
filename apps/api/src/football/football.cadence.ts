@@ -27,6 +27,12 @@ export function nextFootballRun(
   const kickoff = state.nextKickoff
     ? new Date(state.nextKickoff).getTime()
     : null;
+  // Providers can keep a fixture scheduled after kickoff. Continue checking
+  // until it becomes live or final instead of falling back to hourly checks.
+  if (kickoff !== null && kickoff <= now)
+    return lastSuccess === null || lastSuccess < kickoff
+      ? kickoff
+      : after(FOOTBALL_RETRY_MS);
   if (!state.matchday) {
     if (kickoff === null) return null;
     // A provider may still report SCHEDULED immediately after kickoff.

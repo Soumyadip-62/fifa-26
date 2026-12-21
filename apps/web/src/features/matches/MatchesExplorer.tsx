@@ -51,6 +51,8 @@ export function MatchesExplorer({
     queryFn: ({ signal }) => getMatchPage(filters, signal),
     initialData: initialSelection ? initialPage : undefined,
     staleTime: status === "live" || day === "today" ? 30_000 : 60_000,
+    refetchInterval: 60_000,
+    refetchIntervalInBackground: false,
     gcTime: 30 * 60_000,
     refetchOnWindowFocus: false,
   });
