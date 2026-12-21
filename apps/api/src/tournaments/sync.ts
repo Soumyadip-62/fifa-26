@@ -12,6 +12,7 @@ import {
 } from './tournament.entities';
 import { TournamentsModule } from './tournaments.module';
 import { TournamentsService } from './tournaments.service';
+import { databaseSsl } from '../common/database-ssl';
 
 // Avoid booting unrelated Firebase services or running scheduled jobs in the CLI.
 config({ path: resolve(process.cwd(), '.env') });
@@ -28,8 +29,10 @@ config({ path: resolve(process.cwd(), 'apps/api/.env') });
         TournamentFixtureEntity,
         TournamentResourceCacheEntity,
       ],
-      synchronize: true,
-      ssl: { rejectUnauthorized: false },
+      // Never auto-alter schema from a CLI entrypoint; reviewed
+      // migrations (db:migrate) own schema changes.
+      synchronize: false,
+      ssl: databaseSsl(),
     }),
     TournamentsModule,
   ],

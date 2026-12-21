@@ -55,6 +55,16 @@ describe('Football due times', () => {
     ).toBe(now);
   });
 
+  it('checks overdue scheduled matches every five minutes', () => {
+    expect(
+      nextFootballRun(
+        'scores',
+        state({ matchday: true, nextKickoff: new Date(now - 70 * minute) }),
+        now,
+      ),
+    ).toBe(now + 5 * minute);
+  });
+
   it('catches up overdue live scores and discovers schedules without existing job history', () => {
     expect(
       nextFootballRun(

@@ -1,6 +1,7 @@
-import { Body, Controller, Headers, Post } from '@nestjs/common';
+import { Body, Controller, Headers, Ip, Post } from '@nestjs/common';
 import { NotificationService } from './notification.service';
 import { assertAdminSecret } from '../common/admin-auth';
+import { assertRateLimit } from '../common/rate-limit';
 
 @Controller('notification')
 export class NotificationController {
@@ -8,6 +9,7 @@ export class NotificationController {
 
   @Post('subscribe')
   subscribe(
+    @Ip() ip: string,
     @Body()
     body: {
       fcmToken: string;
@@ -20,31 +22,37 @@ export class NotificationController {
       };
     },
   ) {
-    return this.notificationService.subcribe(body.fcmToken, body.preferences);
+    assertRateLimit('notification-subscribe', ip, 10);
+    return this.notificationService.subcribe(body?.fcmToken, body?.preferences);
   }
 
   @Post('test')
   send(
+    @Ip() ip: string,
     @Headers() headers: Record<string, string | string[] | undefined>,
     @Body()
     body: {
       token: string;
     },
   ) {
+    assertRateLimit('admin', ip, 10);
     assertAdminSecret(headers);
     return this.notificationService.sendTest(body.token);
   }
 
   @Post('test/today-matches')
   sendTodayMatchesTest(
+    @Ip() ip: string,
     @Headers() headers: Record<string, string | string[] | undefined>,
   ) {
+    assertRateLimit('admin', ip, 10);
     assertAdminSecret(headers);
     return this.notificationService.sendTodayMatchNotificationsForTesting();
   }
 
   @Post('test/device')
   sendDeviceTests(
+    @Ip() ip: string,
     @Headers() headers: Record<string, string | string[] | undefined>,
     @Body()
     body: {
@@ -52,6 +60,7 @@ export class NotificationController {
       type?: 'kickoff30' | 'kickoff10' | 'finalScore' | 'qualification';
     },
   ) {
+    assertRateLimit('admin', ip, 10);
     assertAdminSecret(headers);
     return this.notificationService.sendDeviceTestNotifications(
       body.token,

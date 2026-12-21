@@ -287,7 +287,7 @@ export class FootballJobs implements OnApplicationBootstrap, OnModuleDestroy {
       `SELECT
         EXISTS (SELECT 1 FROM tournament_fixtures WHERE "competitionId"=ANY($1::text[]) AND status IN ('IN_PLAY','PAUSED','SUSPENDED')) AS live,
         EXISTS (SELECT 1 FROM tournament_fixtures WHERE "competitionId"=ANY($1::text[]) AND kickoff >= (date_trunc('day', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC') AND kickoff < ((date_trunc('day', now() AT TIME ZONE 'UTC') + interval '1 day') AT TIME ZONE 'UTC') AND status IN ('SCHEDULED','TIMED','IN_PLAY','PAUSED','SUSPENDED')) AS matchday,
-        (SELECT min(kickoff) FROM tournament_fixtures WHERE "competitionId"=ANY($1::text[]) AND kickoff >= now()-interval '5 minutes' AND status IN ('SCHEDULED','TIMED')) AS "nextKickoff",
+        (SELECT min(kickoff) FROM tournament_fixtures WHERE "competitionId"=ANY($1::text[]) AND kickoff >= now()-interval '3 hours' AND status IN ('SCHEDULED','TIMED')) AS "nextKickoff",
         (SELECT "lastSuccessAt" FROM football_jobs WHERE name=$2) AS "lastSuccessAt"`,
       [competitionIds, name],
     );

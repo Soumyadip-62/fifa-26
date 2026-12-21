@@ -1,6 +1,7 @@
-import { Controller, Get, Headers, Param, Post } from '@nestjs/common';
+import { Controller, Get, Headers, Ip, Param, Post } from '@nestjs/common';
 import { MatchesService } from './matches.service';
 import { assertAdminSecret } from '../common/admin-auth';
+import { assertRateLimit } from '../common/rate-limit';
 
 @Controller('matches')
 export class MatchesController {
@@ -17,7 +18,11 @@ export class MatchesController {
   }
 
   @Post('sync')
-  async syncMatches(@Headers() headers: Record<string, string | string[] | undefined>) {
+  async syncMatches(
+    @Ip() ip: string,
+    @Headers() headers: Record<string, string | string[] | undefined>,
+  ) {
+    assertRateLimit('admin', ip, 10);
     assertAdminSecret(headers);
     await this.matchesService.syncMatchesToDb();
     return { ok: true, syncedAt: new Date().toISOString() };
