@@ -10,6 +10,7 @@ import { Cron } from '@nestjs/schedule';
 import { DataSource } from 'typeorm';
 import { getMessaging } from 'firebase-admin/messaging';
 import { FootballService } from './football.service';
+import { entityId, status } from './football.model';
 import {
   TournamentsService,
   validateMatch,
@@ -27,8 +28,58 @@ import type {
   FootballMatch,
 } from '../../../../packages/football-contracts';
 
+type ReminderMatch = Pick<
+  FootballMatch,
+  | 'id'
+  | 'competitionId'
+  | 'kickoff'
+  | 'status'
+  | 'homeTeamId'
+  | 'awayTeamId'
+  | 'homeScore'
+  | 'awayScore'
+>;
+type ReminderFixture = {
+  fixtureId: string;
+  competitionId: FootballMatch['competitionId'];
+  fixtureKickoff: Date;
+  fixtureStatus: string;
+  homeId: string | null;
+  awayId: string | null;
+  homeScore: number | null;
+  awayScore: number | null;
+};
+
+// Keep minute-by-minute reads independent of the public snapshot and its cache.
+const fixtureFields = `f.id::text AS "fixtureId", f."competitionId",
+  f.kickoff AS "fixtureKickoff", f.status AS "fixtureStatus",
+  f.payload #>> '{homeTeam,id}' AS "homeId", f.payload #>> '{awayTeam,id}' AS "awayId",
+  (f.score #>> '{fullTime,home}')::int AS "homeScore",
+  (f.score #>> '{fullTime,away}')::int AS "awayScore"`;
+const activeFixture = `f."competitionId" IN ('premier-league','la-liga','ucl','bundesliga')
+  AND f.season = (SELECT max(s.season) FROM tournament_seasons s WHERE s."competitionId"=f."competitionId")`;
+
+function reminderMatch(f: ReminderFixture): ReminderMatch {
+  return {
+    id: f.fixtureId,
+    competitionId: f.competitionId,
+    kickoff: f.fixtureKickoff.toISOString(),
+    status: status(f.fixtureStatus),
+    homeTeamId:
+      f.homeId == null
+        ? `unconfirmed-${f.fixtureId}-home`
+        : entityId('teams', 'football-data', f.homeId),
+    awayTeamId:
+      f.awayId == null
+        ? `unconfirmed-${f.fixtureId}-away`
+        : entityId('teams', 'football-data', f.awayId),
+    homeScore: f.homeScore,
+    awayScore: f.awayScore,
+  };
+}
+
 export function deliveryEvents(
-  match: FootballMatch,
+  match: ReminderMatch,
   p: DevicePreferences,
   now: number,
 ): string[] {
@@ -466,15 +517,44 @@ export class FootballJobs implements OnApplicationBootstrap, OnModuleDestroy {
     // Activation is deliberately separate from deploying the code.
     if (process.env.FOOTBALL_PUSH_ENABLED !== 'true')
       return { enabled: false, sent: 0 };
-    const data = await this.football.snapshot(),
-      now = Date.now();
-    const devices = await this.db.query<
-      Array<{ id: string; preferences: DevicePreferences }>
-    >(
-      "SELECT id,preferences FROM football_devices WHERE token IS NOT NULL AND preferences->'notifications'->>'enabled'='true'",
+    const now = Date.now();
+    const subscribed = `token IS NOT NULL AND preferences->'notifications'->>'enabled'='true'`;
+    const fixtures = await this.db.query<ReminderFixture[]>(
+      `SELECT ${fixtureFields} FROM tournament_fixtures f
+       WHERE EXISTS (SELECT 1 FROM football_devices WHERE ${subscribed})
+         AND ${activeFixture}
+         AND ((upper(f.status) IN ('TIMED','SCHEDULED','SCHEDULED_MATCH','UPCOMING') AND
+            ((f.kickoff > $1::timestamptz + interval '8 minutes' AND f.kickoff <= $1::timestamptz + interval '10 minutes')
+             OR (f.kickoff > $1::timestamptz + interval '28 minutes' AND f.kickoff <= $1::timestamptz + interval '30 minutes')))
+           OR (upper(f.status)='FINISHED' AND f.kickoff > $1::timestamptz - interval '24 hours'
+             AND f.kickoff <= $1::timestamptz
+             AND f.score #>> '{fullTime,home}' IS NOT NULL AND f.score #>> '{fullTime,away}' IS NOT NULL))`,
+      [new Date(now)],
     );
+    const matches = fixtures.map(reminderMatch);
+    // Finals remain eligible for 24 hours. Avoid fetching every device again
+    // each minute once its result has already been queued (including retries).
+    const devices = matches.length
+      ? await this.db.query<
+          Array<{ id: string; preferences: DevicePreferences }>
+        >(
+          `SELECT v.id,v.preferences FROM football_devices v WHERE ${subscribed}
+           AND EXISTS (
+             SELECT 1 FROM jsonb_to_recordset($1::jsonb)
+               AS m(id text, "homeTeamId" text, "awayTeamId" text, status text)
+             WHERE ((v.preferences->'teamIds') ?| ARRAY[m."homeTeamId",m."awayTeamId"]
+               OR (m.status='upcoming' AND (v.preferences->'reminders') ? m.id))
+             AND (m.status='upcoming' OR (
+               v.preferences->'notifications'->>'finalScore'='true'
+               AND NOT EXISTS (SELECT 1 FROM football_deliveries d
+                 WHERE d.id=v.id::text || ':' || m.id || ':finalScore:final')
+             ))
+           )`,
+          [JSON.stringify(matches)],
+        )
+      : [];
     for (const d of devices)
-      for (const m of data.matches)
+      for (const m of matches)
         for (const event of deliveryEvents(m, d.preferences, now)) {
           const key = `${d.id}:${m.id}:${event}:${event === 'finalScore' ? 'final' : m.kickoff}`;
           await this.db.query(
@@ -487,22 +567,32 @@ export class FootballJobs implements OnApplicationBootstrap, OnModuleDestroy {
     for (let i = 0; i < 25; i++) {
       const outcome = await this.db.transaction(async (manager) => {
         const due = await manager.query<
-          Array<{
-            id: string;
-            deviceId: string;
-            matchId: string;
-            event: string;
-            kickoff: Date;
-            attempts: number;
-            token: string | null;
-            preferences: DevicePreferences;
-          }>
+          Array<
+            ReminderFixture & {
+              homeName: string | null;
+              awayName: string | null;
+              id: string;
+              deviceId: string;
+              active: boolean;
+              event: string;
+              kickoff: Date;
+              attempts: number;
+              token: string | null;
+              preferences: DevicePreferences;
+            }
+          >
         >(
-          `SELECT d.*,v.token,v.preferences FROM football_deliveries d JOIN football_devices v ON v.id=d."deviceId" WHERE d.status='pending' AND d."nextAttemptAt"<=now() AND d.attempts<5 AND EXISTS (SELECT 1 FROM tournament_fixtures f WHERE f.id::text=d."matchId") ORDER BY d."nextAttemptAt" LIMIT 1 FOR UPDATE OF d SKIP LOCKED`,
+          `SELECT d.id,d."deviceId",d.event,d.kickoff,d.attempts,v.token,v.preferences,
+             ${fixtureFields}, f.payload #>> '{homeTeam,name}' AS "homeName",
+             f.payload #>> '{awayTeam,name}' AS "awayName", (${activeFixture}) AS active
+           FROM football_deliveries d JOIN football_devices v ON v.id=d."deviceId"
+           JOIN tournament_fixtures f ON f.id::text=d."matchId"
+           WHERE d.status='pending' AND d."nextAttemptAt"<=now() AND d.attempts<5
+           ORDER BY d."nextAttemptAt" LIMIT 1 FOR UPDATE OF d SKIP LOCKED`,
         );
         const d = due[0];
         if (!d) return 'empty';
-        const m = data.matches.find((m) => m.id === d.matchId);
+        const m = d.active ? reminderMatch(d) : undefined;
         const final = d.event === 'finalScore';
         const stillFollowingTeam =
           m &&
@@ -513,7 +603,7 @@ export class FootballJobs implements OnApplicationBootstrap, OnModuleDestroy {
         const subscribed = final
           ? stillFollowingTeam && d.preferences.notifications.finalScore
           : (stillFollowingTeam ||
-              d.preferences.reminders[d.matchId]?.includes(offset)) &&
+              d.preferences.reminders[d.fixtureId]?.includes(offset)) &&
             d.preferences.notifications[
               offset === 30 ? 'kickoff30' : 'kickoff10'
             ];
@@ -523,7 +613,9 @@ export class FootballJobs implements OnApplicationBootstrap, OnModuleDestroy {
           !d.preferences.notifications.enabled ||
           !subscribed ||
           (final
-            ? m.status !== 'finished'
+            ? m.status !== 'finished' ||
+              m.homeScore == null ||
+              m.awayScore == null
             : m.kickoff !== d.kickoff.toISOString() ||
               m.status !== 'upcoming' ||
               Date.parse(m.kickoff) <= now) ||
@@ -535,10 +627,8 @@ export class FootballJobs implements OnApplicationBootstrap, OnModuleDestroy {
           );
           return 'cancelled';
         }
-        const home =
-            data.teams.find((t) => t.id === m.homeTeamId)?.name ?? 'Home team',
-          away =
-            data.teams.find((t) => t.id === m.awayTeamId)?.name ?? 'Away team';
+        const home = d.homeName ?? 'Home team',
+          away = d.awayName ?? 'Away team';
         try {
           const base = process.env.FRONTEND_URL;
           if (!base) throw new Error('FRONTEND_URL is not configured');

@@ -1,3 +1,6 @@
+import { PGlite, type Transaction } from '@electric-sql/pglite';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { DataSource } from 'typeorm';
 import {
   BadRequestException,
@@ -578,12 +581,25 @@ describe('Job concurrency and activation', () => {
     const row = {
       id: 'delivery',
       deviceId: 'device',
-      matchId: match.id,
+      fixtureId: match.id,
+      active: true,
+      competitionId: match.competitionId,
+      fixtureKickoff: new Date(match.kickoff),
+      fixtureStatus: 'TIMED',
+      homeId: '1',
+      awayId: '2',
+      homeName: 'Home',
+      awayName: 'Away',
+      homeScore: match.homeScore,
+      awayScore: match.awayScore,
       event: 'kickoff30',
       kickoff: new Date(match.kickoff),
       attempts: 0,
       token: 'test-token',
-      preferences: preferences(),
+      preferences: {
+        ...preferences(),
+        teamIds: [entityId('teams', 'football-data', 1)],
+      },
     };
     let selected = false;
     const manager = {
@@ -605,16 +621,9 @@ describe('Job concurrency and activation', () => {
         fn(manager),
       ),
     };
-    const football = {
-      snapshot: jest.fn().mockResolvedValue({
-        matches: [match],
-        teams: [
-          { id: 'home', name: 'Home' },
-          { id: 'away', name: 'Away' },
-        ],
-      }),
-    };
+    const football = { snapshot: jest.fn() };
     return {
+      football,
       row,
       manager,
       db,
@@ -641,6 +650,95 @@ describe('Job concurrency and activation', () => {
       mockPushSend.mockReset();
     }
   }
+  it('checks for subscribers in SQL and skips device reads when no fixtures qualify', async () =>
+    activated(async () => {
+      const h = deliveryHarness();
+      h.manager.query.mockResolvedValue([]);
+      await h.jobs.reminders();
+      expect(h.football.snapshot).not.toHaveBeenCalled();
+      expect(h.db.query).toHaveBeenCalledTimes(1);
+      const [sql, params] = h.db.query.mock.calls[0];
+      expect(sql).toContain('EXISTS (SELECT 1 FROM football_devices');
+      expect(sql).not.toContain('football_catalog');
+      expect(params).toEqual([new Date(now)]);
+      expect(mockPushSend).not.toHaveBeenCalled();
+    }));
+  it(
+    'sends only due alerts once across consecutive PostgreSQL runs',
+    async () =>
+      activated(async () => {
+        const pg = new PGlite();
+        const adapter = (conn: PGlite | Transaction) => ({
+          query: async (sql: string, params?: unknown[]) =>
+            (await conn.query(sql, params)).rows,
+        });
+        const db = {
+          ...adapter(pg),
+          transaction: (
+            run: (manager: ReturnType<typeof adapter>) => Promise<string>,
+          ) => pg.transaction((tx) => run(adapter(tx))),
+        };
+        const jobs = new FootballJobs(
+          db as unknown as DataSource,
+          {} as FootballService,
+          {} as TournamentsService,
+          {} as FootballDataClient,
+        );
+        try {
+          for (const path of [
+            '../db/migrations/001-orm-baseline.sql',
+            'schema.sql',
+          ])
+            await pg.exec(readFileSync(join(__dirname, path), 'utf8'));
+          await pg.exec(
+            `INSERT INTO tournament_seasons VALUES ('ucl',2026,'{}','[]',now())`,
+          );
+          await pg.query(
+            `INSERT INTO tournament_fixtures
+          SELECT id,'ucl',2026,$1::timestamptz + mins * interval '1 minute',
+            CASE WHEN mins < 0 THEN 'FINISHED' ELSE 'TIMED' END,
+            '{"fullTime":{"home":2,"away":0}}',
+            '{"homeTeam":{"id":1,"name":"Home"},"awayTeam":{"id":2,"name":"Away"}}',now()
+          FROM (VALUES (100,30),(101,10),(102,-120),(103,28),(104,8),(105,-1440)) t(id,mins)`,
+            [new Date(now)],
+          );
+          await expect(jobs.reminders()).resolves.toMatchObject({ sent: 0 });
+          await pg.query(
+            `INSERT INTO football_devices(id,"secretHash",token,preferences)
+          VALUES (gen_random_uuid(),'test','test',$1)`,
+            [
+              JSON.stringify({
+                ...preferences(),
+                teamIds: [entityId('teams', 'football-data', 1)],
+              }),
+            ],
+          );
+          await expect(jobs.reminders()).resolves.toMatchObject({ sent: 3 });
+          await expect(jobs.reminders()).resolves.toMatchObject({ sent: 0 });
+          expect(mockPushSend).toHaveBeenCalledTimes(3);
+          expect(
+            await db.query(
+              'SELECT "matchId",event FROM football_deliveries ORDER BY "matchId"',
+            ),
+          ).toEqual([
+            { matchId: '100', event: 'kickoff30' },
+            { matchId: '101', event: 'kickoff10' },
+            { matchId: '102', event: 'finalScore' },
+          ]);
+        } finally {
+          await pg.close();
+        }
+      }),
+    60000,
+  );
+  it('rechecks queued deliveries outside the original reminder window', async () =>
+    activated(async () => {
+      const h = deliveryHarness();
+      h.row.fixtureKickoff = h.row.kickoff = new Date(now + 20 * 60000);
+      h.row.attempts = 1;
+      await expect(h.jobs.reminders()).resolves.toMatchObject({ sent: 1 });
+      expect(h.football.snapshot).not.toHaveBeenCalled();
+    }));
   it('retries transient push failures durably without logging push tokens', async () =>
     activated(async () => {
       const h = deliveryHarness();
