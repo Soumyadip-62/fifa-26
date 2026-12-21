@@ -1,12 +1,13 @@
 import 'dotenv/config';
 import { Client } from 'pg';
 import { applyMigrations } from './migrations';
+import { databaseSsl } from '../common/database-ssl';
 
 async function main() {
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required.');
   const client = new Client({
     connectionString: process.env.DATABASE_URL,
-    ssl: { rejectUnauthorized: false },
+    ssl: databaseSsl(),
   });
   await client.connect();
   try {

@@ -7,6 +7,7 @@ import { MatchEntity } from '../matches/entities/matches.entity';
 import { HistoricalMatchEntity } from '../history/entities/history.entity';
 import { TournamentEntity } from '../history/entities/tournament.entity';
 import { QualifiedTeamEntity } from '../points-table/entities/qualified-team.entity';
+import { databaseSsl } from '../common/database-ssl';
 
 // Load environment variables
 dotenv.config({ path: join(process.cwd(), '.env') });
@@ -35,7 +36,7 @@ export async function migrateDb() {
   console.log('Connecting to Source Database (Neon)...');
   const sourceClient = new Client({
     connectionString: sourceUrl,
-    ssl: { rejectUnauthorized: false },
+    ssl: databaseSsl(sourceUrl),
   });
   await sourceClient.connect();
   console.log('Connected to Source DB.');
@@ -52,7 +53,7 @@ export async function migrateDb() {
       QualifiedTeamEntity,
     ],
     synchronize: false, // Apply reviewed db:migrate migrations to the target first.
-    ssl: { rejectUnauthorized: false },
+    ssl: databaseSsl(targetUrl),
   });
   await targetDataSource.initialize();
   console.log('Connected to Target DB without schema synchronization.\n');
@@ -61,7 +62,7 @@ export async function migrateDb() {
 
   const targetClient = new Client({
     connectionString: targetUrl,
-    ssl: { rejectUnauthorized: false },
+    ssl: databaseSsl(targetUrl),
   });
   await targetClient.connect();
 

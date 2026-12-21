@@ -3,6 +3,7 @@ import {
   Controller,
   Get,
   Headers,
+  Ip,
   Param,
   Patch,
   Post,
@@ -13,6 +14,7 @@ import { FootballService } from './football.service';
 import { FootballDevices, credentialMatches } from './football.devices';
 import { FootballJobs } from './football.jobs';
 import { assertAdminSecret } from '../common/admin-auth';
+import { assertRateLimit } from '../common/rate-limit';
 import type {
   FootballSnapshot,
   MatchPageResponse,
@@ -162,27 +164,35 @@ export class FootballController {
     return this.football.history(this.football.season(year));
   }
   @Post('devices') register(
+    @Ip() ip: string,
     @Body() b: { preferences: unknown; token: unknown },
   ) {
+    assertRateLimit('football-devices', ip, 10);
     return this.devices.register(b.preferences, b.token);
   }
   @Patch('devices/:id') update(
+    @Ip() ip: string,
     @Param('id') id: string,
     @Headers('x-device-secret') secret: string,
     @Body() b: { preferences: unknown; token: unknown },
   ) {
+    assertRateLimit('football-devices-update', ip, 30);
     return this.devices.update(id, secret, b.preferences, b.token);
   }
   @Get('admin/status') status(
+    @Ip() ip: string,
     @Headers() headers: Record<string, string | undefined>,
   ) {
+    assertRateLimit('admin', ip, 10);
     assertAdminSecret(headers);
     return this.jobs.status();
   }
   @Post('admin/import') import(
+    @Ip() ip: string,
     @Headers() headers: Record<string, string | undefined>,
     @Body() b: { competition?: string; season?: string },
   ) {
+    assertRateLimit('admin', ip, 10);
     assertAdminSecret(headers);
     return this.jobs.run('schedules', {
       competition: b.competition,
@@ -190,8 +200,10 @@ export class FootballController {
     });
   }
   @Post('admin/backfill') backfill(
+    @Ip() ip: string,
     @Headers() headers: Record<string, string | undefined>,
   ) {
+    assertRateLimit('admin', ip, 10);
     assertAdminSecret(headers);
     return this.jobs.run('backfill');
   }

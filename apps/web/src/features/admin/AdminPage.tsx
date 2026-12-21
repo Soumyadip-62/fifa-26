@@ -37,15 +37,24 @@ export function AdminPage() {
   const [notificationTest, setNotificationTest] =
     useState<ActionState>(initialState);
   const [deviceToken, setDeviceToken] = useState<string | null>(null);
-  const [adminSecret, setAdminSecret] = useState(() =>
-    typeof window === "undefined"
-      ? ""
-      : (window.localStorage.getItem(ADMIN_SECRET_STORAGE_KEY) ?? ""),
-  );
+  const [adminSecret, setAdminSecret] = useState(() => {
+    if (typeof window === "undefined") {
+      return "";
+    }
+    // The admin secret must not persist across browser sessions: keep it
+    // in sessionStorage only, and purge any copy left in localStorage by
+    // older builds so it cannot be exfiltrated long after entry.
+    window.localStorage.removeItem(ADMIN_SECRET_STORAGE_KEY);
+    return window.sessionStorage.getItem(ADMIN_SECRET_STORAGE_KEY) ?? "";
+  });
 
   const updateAdminSecret = (value: string) => {
     setAdminSecret(value);
-    window.localStorage.setItem(ADMIN_SECRET_STORAGE_KEY, value);
+    if (value) {
+      window.sessionStorage.setItem(ADMIN_SECRET_STORAGE_KEY, value);
+    } else {
+      window.sessionStorage.removeItem(ADMIN_SECRET_STORAGE_KEY);
+    }
   };
 
   const sendNotificationTest = async (

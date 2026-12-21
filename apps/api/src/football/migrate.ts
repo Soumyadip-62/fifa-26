@@ -2,13 +2,14 @@ import 'dotenv/config';
 import { DataSource } from 'typeorm';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { databaseSsl } from '../common/database-ssl';
 
 async function main() {
   const db = new DataSource({
     type: 'postgres',
     url: process.env.DATABASE_URL,
     synchronize: false,
-    ssl: { rejectUnauthorized: false },
+    ssl: databaseSsl(),
   });
   await db.initialize();
   const runner = db.createQueryRunner();
