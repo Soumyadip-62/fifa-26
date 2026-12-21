@@ -24,6 +24,7 @@ import { HealthModule } from './health/health.module';
 import { TournamentsModule } from './tournaments/tournaments.module';
 import { FootballModule } from './football/football.module';
 import { PaymentsModule } from './payments/payments.module';
+import { databaseSsl } from './common/database-ssl';
 
 @Module({
   imports: [
@@ -55,9 +56,7 @@ import { PaymentsModule } from './payments/payments.module';
       ],
       autoLoadEntities: true,
       synchronize: false,
-      ssl: {
-        rejectUnauthorized: false,
-      },
+      ssl: databaseSsl(),
     }),
     VenuesModule,
     PointsTableModule,

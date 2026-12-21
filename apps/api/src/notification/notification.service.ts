@@ -1,4 +1,5 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { createHash } from 'node:crypto';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { InjectRepository } from '@nestjs/typeorm';
 import { FirebaseService } from '../firebase/firebase.service';
@@ -69,8 +70,11 @@ function normalizePreferences(
   return {
     favoriteTeams: Array.isArray(preferences?.favoriteTeams)
       ? preferences.favoriteTeams
-          .map((team) => team.trim())
-          .filter(Boolean)
+          .filter(
+            (team): team is string =>
+              typeof team === 'string' && team.trim().length > 0,
+          )
+          .map((team) => team.trim().slice(0, 120))
           .slice(0, 24)
       : [],
     kickoff30: preferences?.kickoff30 !== false,
@@ -546,11 +550,24 @@ export class NotificationService {
     };
   }
 
-  async subcribe(token: string, preferences?: NotificationPreferences | null) {
-    if (!token) return false;
+  async subcribe(token: unknown, preferences?: NotificationPreferences | null) {
+    // Mirror football.devices.ts validateToken bounds; bad input is a
+    // 400, not a 500 from calling .trim() on a non-string.
+    if (
+      typeof token !== 'string' ||
+      token.trim().length < 20 ||
+      token.trim().length > 4096
+    ) {
+      throw new BadRequestException('Invalid push token.');
+    }
+    if (
+      preferences != null &&
+      (typeof preferences !== 'object' || Array.isArray(preferences))
+    ) {
+      throw new BadRequestException('Invalid notification preferences.');
+    }
 
     const tokenValue = token.trim();
-    if (!tokenValue) return false;
 
     const normalizedPreferences = normalizePreferences(preferences);
 
@@ -581,7 +598,14 @@ export class NotificationService {
         preferences: normalizedPreferences,
       });
       await this.tokenRepo.save(newToken);
-      this.logger.log(`New FCM Token subscribed: ${tokenValue}`);
+      // Never log the full push token; a short hash is enough to
+      // correlate log lines without handing out a live credential.
+      this.logger.log(
+        `New FCM token subscribed (sha256:${createHash('sha256')
+          .update(tokenValue)
+          .digest('hex')
+          .slice(0, 12)})`,
+      );
     }
 
     return true;
