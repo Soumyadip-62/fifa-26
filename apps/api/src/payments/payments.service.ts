@@ -7,6 +7,10 @@ import {
 } from '@nestjs/common';
 import Razorpay from 'razorpay';
 
+// Support payments are tips, not product purchases: cap the
+// client-chosen amount so this legacy flow can never move large sums.
+export const MAX_SUPPORT_AMOUNT_PAISE = 500_000; // ₹5,000
+
 function matchesSignature(actual: string, expected: string) {
   if (!/^[a-f0-9]{64}$/i.test(actual)) return false;
   return timingSafeEqual(
@@ -32,6 +36,11 @@ export class PaymentsService {
     const { amount, currency = 'INR' } = body ?? {};
     if (!Number.isSafeInteger(amount) || (amount as number) < 100) {
       throw new BadRequestException('Amount must be at least 100 paise.');
+    }
+    if ((amount as number) > MAX_SUPPORT_AMOUNT_PAISE) {
+      throw new BadRequestException(
+        `Amount must be at most ${MAX_SUPPORT_AMOUNT_PAISE} paise.`,
+      );
     }
     if (currency !== 'INR') {
       throw new BadRequestException('Currency must be INR.');
@@ -67,7 +76,7 @@ export class PaymentsService {
     }
   }
 
-  verifyPayment(body: Record<string, unknown>) {
+  async verifyPayment(body: Record<string, unknown>) {
     const {
       razorpay_order_id,
       razorpay_payment_id,
@@ -87,7 +96,7 @@ export class PaymentsService {
       throw new BadRequestException('Missing payment verification fields.');
     }
 
-    const { keySecret } = this.credentials();
+    const { keyId, keySecret } = this.credentials();
     const expectedOrderToken = createHmac('sha256', keySecret)
       .update(razorpay_order_id)
       .digest('hex');
@@ -100,6 +109,35 @@ export class PaymentsService {
       !matchesSignature(razorpay_signature, expectedSignature)
     ) {
       throw new BadRequestException('Payment signature verification failed.');
+    }
+
+    // A valid signature only proves the checkout completed; confirm with
+    // Razorpay that the payment was actually captured, for this order,
+    // in INR, and within the support cap before reporting success.
+    let payment: {
+      status?: string;
+      amount?: number | string;
+      currency?: string;
+      order_id?: string;
+    };
+    try {
+      const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret });
+      payment = await razorpay.payments.fetch(razorpay_payment_id);
+    } catch {
+      throw new InternalServerErrorException(
+        'Could not confirm payment with the provider.',
+      );
+    }
+    const capturedAmount = Number(payment.amount);
+    if (
+      payment.status !== 'captured' ||
+      payment.order_id !== razorpay_order_id ||
+      payment.currency !== 'INR' ||
+      !Number.isSafeInteger(capturedAmount) ||
+      capturedAmount < 100 ||
+      capturedAmount > MAX_SUPPORT_AMOUNT_PAISE
+    ) {
+      throw new BadRequestException('Payment was not captured as expected.');
     }
     return { success: true };
   }

@@ -13,12 +13,13 @@ import {
 } from '../tournaments/tournament.entities';
 import { MatchEntity } from '../matches/entities/matches.entity';
 import { TeamEntity } from '../teams/entitites/teams.entity';
+import { databaseSsl } from '../common/database-ssl';
 
 async function main() {
   const db = new DataSource({
     type: 'postgres',
     url: process.env.DATABASE_URL,
-    ssl: { rejectUnauthorized: false },
+    ssl: databaseSsl(),
     entities: [
       TournamentFixtureEntity,
       TournamentResourceCacheEntity,

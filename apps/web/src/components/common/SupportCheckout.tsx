@@ -38,8 +38,8 @@ export function SupportCheckout() {
   async function handleCheckout() {
     const rupees = Number(amount);
     const paise = Math.round(rupees * 100);
-    if (!Number.isFinite(rupees) || rupees < 1 || !Number.isSafeInteger(paise)) {
-      setMessage("Enter an amount of at least ₹1.");
+    if (!Number.isFinite(rupees) || rupees < 1 || rupees > 5000 || !Number.isSafeInteger(paise)) {
+      setMessage("Enter an amount between ₹1 and ₹5,000.");
       return;
     }
     const key = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
@@ -115,6 +115,7 @@ export function SupportCheckout() {
           id="support-amount"
           type="number"
           min="1"
+          max="5000"
           step="0.01"
           value={amount}
           onChange={(event) => setAmount(event.target.value)}

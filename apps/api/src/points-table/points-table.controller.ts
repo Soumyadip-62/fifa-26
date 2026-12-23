@@ -1,6 +1,7 @@
-import { Controller, Get, Headers, Post } from '@nestjs/common';
+import { Controller, Get, Headers, Ip, Post } from '@nestjs/common';
 import { PointsTableService } from './points-table.service';
 import { assertAdminSecret } from '../common/admin-auth';
+import { assertRateLimit } from '../common/rate-limit';
 
 @Controller('points-table')
 export class PointsTableController {
@@ -18,8 +19,10 @@ export class PointsTableController {
 
   @Post('qualified-teams/sync')
   async syncQualifiedTeams(
+    @Ip() ip: string,
     @Headers() headers: Record<string, string | string[] | undefined>,
   ) {
+    assertRateLimit('admin', ip, 10);
     assertAdminSecret(headers);
     return this.pointsTableService.syncQualifiedTeams();
   }

@@ -6,6 +6,7 @@ import { TeamEntity } from '../teams/entitites/teams.entity';
 import { HistoricalMatchEntity } from '../history/entities/history.entity';
 import { TournamentEntity } from '../history/entities/tournament.entity';
 import { MatchEntity } from '../matches/entities/matches.entity';
+import { databaseSsl } from '../common/database-ssl';
 
 // Load environment variables
 dotenv.config({ path: join(process.cwd(), '.env') });
@@ -23,9 +24,7 @@ const AppDataSource = new DataSource({
   url: databaseUrl,
   entities: [TeamEntity, MatchEntity, TournamentEntity, HistoricalMatchEntity],
   synchronize: false,
-  ssl: {
-    rejectUnauthorized: false,
-  },
+  ssl: databaseSsl(),
 });
 
 interface WorldCupMatch {

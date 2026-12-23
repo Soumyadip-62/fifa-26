@@ -48,3 +48,8 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+# Paid digital products: guide PDFs live only in the private Supabase
+# bucket (and a local upload folder). Never commit them — this repo is
+# public and committed copies bypass the store paywall.
+apps/api/ebooks/*.pdf
